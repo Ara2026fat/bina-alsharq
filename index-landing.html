@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مؤسسة بناء الشرق المميز للخدمات العقارية — الجبيل</title>
+<meta name="description" content="مؤسسة سعودية للخدمات العقارية في الجبيل: وساطة بيع وشراء وتأجير، تسويق عقاري، إدارة وتشغيل أملاك، واستشارات. سجل تجاري 7055013459.">
+<meta name="theme-color" content="#08110F">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مؤسسة بناء الشرق المميز للخدمات العقارية">
+<meta property="og:description" content="المكتب التقليدي ينتظر العميل. نحن نتحرك. خدمات عقارية في الجبيل — وساطة، تسويق، إدارة أملاك، استشارات.">
+<meta property="og:locale" content="ar_SA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A4F45'/%3E%3Cpath d='M32 12l18 11v18L32 52 14 41V23z' fill='none' stroke='%23C9A227' stroke-width='3'/%3E%3Cpath d='M32 26v14M25 33h14' stroke='%23C9A227' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#08110F;          /* أسود مائل للأخضر — أرضية الصفحة */
+  --jade:#0A4F45;         /* الأخضر الحاكم */
+  --jade-2:#0F6E5E;       /* درجة أفتح للتدرّج */
+  --gold:#C9A227;         /* ذهب التوثيق — يُستخدم بضنّ */
+  --sand:#E8E2D3;         /* رمل دافئ لألواح الورق */
+  --paper:#F6F4EF;
+  --line:rgba(232,226,211,.16);
+  --mute:rgba(246,244,239,.62);
+  --display:"Reem Kufi","SF Arabic",serif;
+  --body:"IBM Plex Sans Arabic","SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);color:var(--paper);font-family:var(--body);
+  font-size:17px;line-height:1.85;font-weight:300;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;font-feature-settings:"tnum"}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding-inline:24px}
+
+/* ── الشريط العلوي ─────────────────────────────────────────── */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(8,17,15,.82);backdrop-filter:saturate(160%) blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;gap:14px;height:62px}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.mark svg{width:26px;height:26px;flex:0 0 auto}
+.mark span{white-space:nowrap}
+.spacer{flex:1}
+.ghost{
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+  font-size:12.5px;font-weight:500;background:none;color:var(--paper);
+  font-family:var(--body);cursor:pointer;transition:border-color .25s,background .25s;white-space:nowrap;
+}
+.ghost:hover{border-color:rgba(201,162,39,.55);background:rgba(201,162,39,.08)}
+.wa-sm{
+  background:var(--gold);color:var(--ink);border-radius:999px;padding:8px 16px;
+  font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px;
+  transition:transform .2s,box-shadow .25s;
+}
+.wa-sm:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,162,39,.28)}
+.wa-sm svg{width:15px;height:15px}
+@media(max-width:640px){.mark span{display:none}.wa-sm{padding:8px 13px}}
+
+/* ── البطل ─────────────────────────────────────────────────── */
+.hero{position:relative;padding:clamp(56px,10vw,110px) 0 clamp(48px,8vw,86px);overflow:hidden}
+.hero:before{ /* شبكية هندسية خافتة مشتقة من النجمة الثمانية */
+  content:"";position:absolute;inset:-40% -20% auto;height:150%;
+  background:
+    repeating-linear-gradient(45deg,rgba(232,226,211,.045) 0 1px,transparent 1px 26px),
+    repeating-linear-gradient(-45deg,rgba(232,226,211,.045) 0 1px,transparent 1px 26px),
+    radial-gradient(ellipse 70% 55% at 70% 0%,rgba(15,110,94,.55),transparent 70%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative}
+.eyebrow{
+  font-size:12.5px;font-weight:500;letter-spacing:.14em;color:var(--gold);
+  display:flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.eyebrow:after{content:"";height:1px;flex:1;max-width:150px;background:linear-gradient(to left,transparent,rgba(201,162,39,.5))}
+html[dir=ltr] .eyebrow:after{background:linear-gradient(to right,transparent,rgba(201,162,39,.5))}
+h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(2.15rem,6.4vw,4.15rem);line-height:1.16;letter-spacing:-.01em;
+  max-width:16ch;
+}
+h1 em{font-style:normal;color:var(--gold)}
+.thesis{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(1.15rem,2.7vw,1.72rem);line-height:1.6;
+  margin-top:26px;max-width:30ch;color:var(--sand);
+}
+.lede{margin-top:20px;max-width:52ch;color:var(--mute);font-size:16.5px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(34px,5vw,64px);align-items:center}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+
+/* ── بطاقة المنشأة — العنصر الموقّع ─────────────────────────── */
+.credential{
+  position:relative;border-radius:20px;padding:30px 28px 26px;
+  background:linear-gradient(158deg,#0C5B50,#093B34 62%,#072723);
+  border:1px solid rgba(201,162,39,.34);
+  box-shadow:0 26px 60px -22px rgba(0,0,0,.75), inset 0 1px 0 rgba(255,255,255,.07);
+  transition:transform .5s cubic-bezier(.2,.9,.25,1),box-shadow .5s;
+  overflow:hidden;
+}
+.credential:before{ /* نقش أمني دقيق كالمطبوع على الوثائق */
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(112deg,rgba(201,162,39,.085) 0 1px,transparent 1px 7px),
+    repeating-linear-gradient(-112deg,rgba(201,162,39,.055) 0 1px,transparent 1px 11px);
+  transition:transform .7s ease;
+}
+.credential:hover{transform:translateY(-5px);box-shadow:0 34px 74px -24px rgba(0,0,0,.85)}
+.credential:hover:before{transform:translateX(9px)}
+.credential:after{ /* قصّة الزاوية */
+  content:"";position:absolute;top:-1px;inset-inline-start:-1px;width:60px;height:60px;
+  background:linear-gradient(135deg,rgba(201,162,39,.9) 0 2px,transparent 2px);
+}
+html[dir=ltr] .credential:after{background:linear-gradient(-135deg,rgba(201,162,39,.9) 0 2px,transparent 2px)}
+.cred-head{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding-bottom:16px;margin-bottom:18px;border-bottom:1px dashed rgba(201,162,39,.34);
+}
+.cred-head b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.02em}
+.seal{
+  width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(201,162,39,.65);
+  display:grid;place-items:center;color:var(--gold);flex:0 0 auto;
+}
+.seal svg{width:19px;height:19px}
+.cred-row{position:relative;display:flex;align-items:baseline;gap:14px;padding:11px 0}
+.cred-row+.cred-row{border-top:1px solid rgba(232,226,211,.09)}
+.cred-row dt{font-size:12.5px;color:rgba(246,244,239,.55);min-width:104px;font-weight:400}
+.cred-row dd{font-size:16px;font-weight:500;flex:1}
+.cred-row dd.cr{font-size:23px;font-weight:600;letter-spacing:.05em;color:var(--gold)}
+.copy{
+  border:1px solid rgba(201,162,39,.4);background:none;color:var(--gold);
+  border-radius:8px;padding:4px 10px;font-size:11.5px;font-family:var(--body);cursor:pointer;
+  transition:background .2s;
+}
+.copy:hover{background:rgba(201,162,39,.14)}
+.cred-note{
+  position:relative;margin-top:16px;padding-top:14px;border-top:1px dashed rgba(201,162,39,.34);
+  font-size:12.5px;color:rgba(246,244,239,.5);line-height:1.7;
+}
+
+/* ── شريط الالتزام ─────────────────────────────────────────── */
+.pledge{
+  background:linear-gradient(120deg,var(--jade),var(--jade-2));
+  padding:clamp(40px,6vw,62px) 0;margin-top:clamp(40px,6vw,72px);
+  border-block:1px solid rgba(201,162,39,.28);
+}
+.pledge p{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(1.35rem,4.1vw,2.5rem);line-height:1.45;text-align:center;max-width:20ch;margin-inline:auto;
+}
+.pledge small{
+  display:block;margin-top:16px;font-family:var(--body);font-weight:300;
+  font-size:15px;color:rgba(246,244,239,.72);max-width:44ch;margin-inline:auto;text-align:center;line-height:1.8;
+}
+
+/* ── أقسام عامة ────────────────────────────────────────────── */
+.band{padding:clamp(58px,9vw,104px) 0}
+.band.paper{background:var(--paper);color:var(--ink)}
+.band.paper .eyebrow{color:var(--jade)}
+.band.paper .eyebrow:after{background:linear-gradient(to left,transparent,rgba(10,79,69,.4))}
+html[dir=ltr] .band.paper .eyebrow:after{background:linear-gradient(to right,transparent,rgba(10,79,69,.4))}
+h2{
+  font-family:var(--display);font-weight:600;
+  font-size:clamp(1.62rem,4.1vw,2.6rem);line-height:1.3;letter-spacing:-.005em;max-width:20ch;
+}
+.band-intro{margin-top:16px;max-width:50ch;font-size:16.5px;color:var(--mute)}
+.band.paper .band-intro{color:rgba(8,17,15,.62)}
+
+/* ── الوعود: أزواج «حالتك ← ما نفعله» ───────────────────────── */
+.pairs{margin-top:clamp(34px,5vw,52px);display:grid;gap:0;border-top:1px solid rgba(8,17,15,.12)}
+.pair{
+  display:grid;grid-template-columns:1fr auto 1.15fr;align-items:center;gap:18px;
+  padding:20px 4px;border-bottom:1px solid rgba(8,17,15,.12);
+  transition:background .3s,padding-inline .3s;
+}
+.pair:hover{background:rgba(10,79,69,.05)}
+.pair .when{font-size:16.5px;font-weight:500;color:rgba(8,17,15,.72)}
+.pair .arrow{color:var(--gold);font-size:19px;line-height:1;transition:transform .3s}
+.pair:hover .arrow{transform:translateX(-5px)}
+html[dir=ltr] .pair:hover .arrow{transform:translateX(5px)}
+.pair .then{font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,2.3vw,1.32rem);color:var(--jade)}
+@media(max-width:620px){
+  .pair{grid-template-columns:1fr;gap:6px;padding:17px 4px}
+  .pair .arrow{display:none}
+  .pair .when{font-size:14.5px;color:rgba(8,17,15,.55)}
+}
+
+/* ── الخدمات ───────────────────────────────────────────────── */
+.services{margin-top:clamp(34px,5vw,52px);display:grid;gap:14px}
+.svc{
+  display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;
+  padding:24px 24px;border:1px solid var(--line);border-radius:16px;
+  background:rgba(232,226,211,.032);transition:border-color .35s,background .35s,transform .35s;
+}
+.svc:hover{border-color:rgba(201,162,39,.42);background:rgba(232,226,211,.06);transform:translateY(-2px)}
+.svc-ic{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+  background:rgba(201,162,39,.11);border:1px solid rgba(201,162,39,.3);color:var(--gold);
+}
+.svc-ic svg{width:22px;height:22px}
+.svc h3{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.4;margin-bottom:6px}
+.svc p{font-size:15.5px;color:var(--mute);line-height:1.8}
+@media(min-width:820px){.services{grid-template-columns:1fr 1fr}.svc:first-child{grid-column:1/-1}}
+@media(max-width:520px){.svc{padding:20px 18px;gap:15px}}
+
+/* ── الرؤية ────────────────────────────────────────────────── */
+.vision{text-align:center;position:relative}
+.vision q{
+  display:block;quotes:none;font-family:var(--display);font-weight:500;
+  font-size:clamp(1.35rem,3.9vw,2.35rem);line-height:1.62;max-width:22ch;margin:26px auto 0;
+}
+.vision q b{font-weight:700;color:var(--gold)}
+.rule{width:52px;height:2px;background:var(--gold);margin:0 auto;opacity:.75}
+
+/* ── التواصل ───────────────────────────────────────────────── */
+.contact-grid{margin-top:clamp(32px,5vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+.cta-wa{
+  display:flex;align-items:center;gap:18px;padding:26px 26px;border-radius:18px;
+  background:linear-gradient(135deg,#1FA855,#0F7A3C);color:#fff;
+  box-shadow:0 20px 46px -20px rgba(31,168,85,.7);
+  transition:transform .25s,box-shadow .3s;
+}
+.cta-wa:hover{transform:translateY(-3px);box-shadow:0 28px 56px -20px rgba(31,168,85,.8)}
+.cta-wa svg{width:34px;height:34px;flex:0 0 auto}
+.cta-wa .t{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.35}
+.cta-wa .s{font-size:19px;font-weight:600;letter-spacing:.04em;opacity:.95}
+.cta-tel{
+  display:flex;align-items:center;gap:18px;padding:26px 26px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(232,226,211,.032);
+  transition:border-color .3s,background .3s,transform .25s;
+}
+.cta-tel:hover{border-color:rgba(201,162,39,.45);background:rgba(232,226,211,.06);transform:translateY(-3px)}
+.cta-tel .ic{width:34px;height:34px;color:var(--gold);flex:0 0 auto}
+.cta-tel .t{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.35}
+.cta-tel .s{font-size:19px;font-weight:500;letter-spacing:.04em;color:var(--gold)}
+
+/* ── التذييل ───────────────────────────────────────────────── */
+footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
+.foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
+.foot-grid dt{font-size:12px;color:rgba(246,244,239,.45);margin-bottom:5px}
+.foot-grid dd{font-size:15px;font-weight:500}
+.foot-grid dd.pending{color:rgba(246,244,239,.4);font-weight:300;font-size:14px}
+.foot-end{
+  margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:rgba(246,244,239,.45);font-size:13px;
+}
+
+/* ── زر واتساب العائم على الجوال ────────────────────────────── */
+.fab{
+  position:fixed;bottom:20px;inset-inline-end:20px;z-index:70;
+  width:58px;height:58px;border-radius:19px;display:none;place-items:center;
+  background:linear-gradient(135deg,#1FA855,#0F7A3C);color:#fff;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);
+}
+.fab svg{width:29px;height:29px}
+@media(max-width:760px){.fab{display:grid}footer{padding-bottom:96px}}
+
+/* ── الحركة: تسلسل واحد عند التحميل، وكشف عند التمرير ───────── */
+.rise{opacity:0;transform:translateY(20px)}
+.in .rise,.rise.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.9,.25,1),transform .8s cubic-bezier(.2,.9,.25,1)}
+.d1{transition-delay:.08s}.d2{transition-delay:.18s}.d3{transition-delay:.28s}
+.d4{transition-delay:.38s}.d5{transition-delay:.5s}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise{opacity:1;transform:none;transition:none}
+  .credential,.svc,.cta-wa,.cta-tel,.pair .arrow{transition:none}
+}
+
+/* ── الطباعة: الصفحة تُطبع كوثيقة للملف الرسمي ──────────────── */
+@media print{
+  body{background:#fff;color:#000;font-size:12pt}
+  .topbar,.fab,.copy,.ghost,.pledge small{display:none!important}
+  .hero:before,.credential:before,.credential:after{display:none}
+  .credential{background:#fff;border:1.5pt solid #0A4F45;box-shadow:none;color:#000}
+  .cred-row dd.cr,.seal,.eyebrow{color:#0A4F45}
+  .cred-row dt,.lede,.band-intro,.svc p,.mute{color:#333}
+  .band,.hero{padding:14pt 0;page-break-inside:avoid}
+  .pledge{background:#fff;color:#000;border-block:1pt solid #0A4F45}
+  .svc,.cta-wa,.cta-tel{border:1pt solid #ccc;background:#fff;color:#000;box-shadow:none}
+  .rise{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ الشريط العلوي ══ -->
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0A4F45"/><path d="M32 12l18 11v18L32 52 14 41V23z" fill="none" stroke="#C9A227" stroke-width="3"/><path d="M32 26v14M25 33h14" stroke="#C9A227" stroke-width="3" stroke-linecap="round"/></svg>
+      <span data-en="Bina Al-Sharq Al-Mumayaz">بناء الشرق المميز</span>
+    </a>
+    <div class="spacer"></div>
+    <button class="ghost" id="langBtn" type="button">English</button>
+    <a class="wa-sm" href="https://wa.me/966539230875" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>
+      <span data-en="WhatsApp">واتساب</span>
+    </a>
+  </div>
+</header>
+
+<!-- ══ البطل ══ -->
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow rise d1"><span data-en="Registered establishment · Jubail, Eastern Province">منشأة سعودية مسجّلة · الجبيل، المنطقة الشرقية</span></div>
+      <h1 class="rise d2"><span data-en="Bina Al-Sharq Al-Mumayaz Real Estate Services">مؤسسة بناء الشرق المميز للخدمات العقارية</span></h1>
+      <p class="thesis rise d3"><span data-en="A traditional office waits for the client. We move first.">المكتب التقليدي ينتظر العميل. نحن نتحرك.</span></p>
+      <p class="lede rise d4"><span data-en="We handle brokerage, marketing, property management and advisory in Jubail — and we record every step, so what happened is never a matter of memory.">وساطة وتسويق وإدارة أملاك واستشارات في الجبيل. نوثّق كل خطوة، فما جرى لا يبقى رهن الذاكرة.</span></p>
+    </div>
+
+    <!-- بطاقة المنشأة -->
+    <div class="credential rise d5">
+      <div class="cred-head">
+        <b data-en="Establishment record">بطاقة المنشأة</b>
+        <span class="seal" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 4.5-3.2 8.5-8 10-4.8-1.5-8-5.5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+      </div>
+      <dl>
+        <div class="cred-row">
+          <dt data-en="Commercial registration">السجل التجاري</dt>
+          <dd class="cr num" id="crNo">7055013459</dd>
+          <button class="copy" id="copyBtn" type="button" data-en="Copy">نسخ</button>
+        </div>
+        <div class="cred-row">
+          <dt data-en="Legal form">الشكل النظامي</dt>
+          <dd data-en="Sole establishment">مؤسسة فردية</dd>
+        </div>
+        <div class="cred-row">
+          <dt data-en="Activity">النشاط</dt>
+          <dd data-en="Real estate services and brokerage">الخدمات والوساطة العقارية</dd>
+        </div>
+        <div class="cred-row">
+          <dt data-en="City">المدينة</dt>
+          <dd data-en="Jubail, Eastern Province">الجبيل، المنطقة الشرقية</dd>
+        </div>
+        <div class="cred-row">
+          <dt data-en="Contact">التواصل</dt>
+          <dd class="num">0539230875</dd>
+        </div>
+      </dl>
+      <p class="cred-note" data-en="Regulated real estate activity is practised in accordance with the requirements of the Real Estate General Authority. Licence numbers are published here once issued.">تُمارَس الأنشطة العقارية المنظَّمة وفق متطلبات الهيئة العامة للعقار، وتُنشر أرقام التراخيص في هذه الصفحة فور صدورها.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ شريط الالتزام ══ -->
+<section class="pledge">
+  <div class="wrap">
+    <p class="rise"><span data-en="A weekly report — even in a week when nothing happened.">تقرير أسبوعي حتى لو لم يحدث شيء</span></p>
+    <small class="rise d1"><span data-en="It is the one promise that does not need something to happen in order to be kept. Silence is not a service.">هو الوعد الوحيد الذي لا يحتاج أن يحدث شيء لنفي به. الصمت ليس خدمة.</span></small>
+  </div>
+</section>
+
+<!-- ══ الوعود ══ -->
+<section class="band paper" id="promises">
+  <div class="wrap">
+    <div class="eyebrow rise"><span data-en="What you get">ما تحصل عليه</span></div>
+    <h2 class="rise d1"><span data-en="Six situations, six clear commitments">ستة مواقف، وستة التزامات محدَّدة</span></h2>
+    <p class="band-intro rise d2"><span data-en="Not slogans. Each line is a job we take on, with a named outcome and a stated timeframe agreed before we begin.">ليست شعارات. كل سطر عمل نتولّاه، بنتيجة مسمّاة ومدة متفق عليها قبل أن نبدأ.</span></p>
+
+    <div class="pairs">
+      <div class="pair rise"><span class="when" data-en="You have a property to sell">عندك عقار للبيع</span><span class="arrow">←</span><span class="then" data-en="We look for the buyer">نبحث لك عن المشتري</span></div>
+      <div class="pair rise"><span class="when" data-en="You want to buy">تريد الشراء</span><span class="arrow">←</span><span class="then" data-en="We look for the property">نبحث لك عن العقار</span></div>
+      <div class="pair rise"><span class="when" data-en="You have a property to rent out">عندك عقار للإيجار</span><span class="arrow">←</span><span class="then" data-en="We look for the tenant">نبحث لك عن المستأجر</span></div>
+      <div class="pair rise"><span class="when" data-en="You are looking for a home">تبحث عن سكن</span><span class="arrow">←</span><span class="then" data-en="We shortlist what fits you">نفرز لك ما يناسبك</span></div>
+      <div class="pair rise"><span class="when" data-en="You own properties">عندك أملاك</span><span class="arrow">←</span><span class="then" data-en="We manage, collect and account">نديرها ونحصّل ونحاسب</span></div>
+      <div class="pair rise"><span class="when" data-en="You have capital to place">عندك سيولة</span><span class="arrow">←</span><span class="then" data-en="We look for the opportunity">نبحث لك عن الفرصة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ الخدمات ══ -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="eyebrow rise"><span data-en="Services">خدماتنا</span></div>
+    <h2 class="rise d1"><span data-en="Five services, and what each one actually does">خمس خدمات، وما تعنيه كل واحدة عمليًا</span></h2>
+
+    <div class="services">
+      <article class="svc rise">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>
+        <div>
+          <h3 data-en="Brokerage — sale, purchase and leasing">الوساطة العقارية: بيع وشراء وتأجير</h3>
+          <p data-en="We represent one side of a transaction and say which side from the first call. Every viewing, offer and counter-offer is recorded, so the negotiation has a history rather than a recollection.">نمثّل طرفًا واحدًا في الصفقة، ونقول أي طرف من أول مكالمة. كل معاينة وعرض وعرض مضاد يُسجَّل، فيصير للتفاوض سجلّ لا رواية.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d1">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l16-7v16L3 13z"/><path d="M6 12v5a2 2 0 002 2h1"/></svg></span>
+        <div>
+          <h3 data-en="Marketing and sales management">التسويق العقاري وإدارة المبيعات</h3>
+          <p data-en="Publishing chosen per property, not everywhere at once — and enquiries are screened before they reach you, so you meet serious buyers only.">نشر يُختار لكل عقار لا نشر في كل مكان دفعة واحدة، وفرز للاستفسارات قبل أن تصلك، فلا تقابل إلا الجادّين.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d1">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M9 17h6"/></svg></span>
+        <div>
+          <h3 data-en="Property management and operation">إدارة وتشغيل الأملاك</h3>
+          <p data-en="Leases, instalment schedules, arrears follow-up, maintenance and expenses — closing with a periodic owner statement: collected, minus your costs, minus our fee.">عقود وجداول دفعات ومتابعة متأخرات وصيانة ومصروفات، تُختم بكشف حساب دوري للمالك: المحصَّل ناقص مصروفاتك ناقص أتعابنا.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d2">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+        <div>
+          <h3 data-en="Advisory and real estate solutions">الاستشارات والحلول العقارية</h3>
+          <p data-en="Pricing a unit before it goes to market instead of after it stalls, and an honest reading when the answer is that the price is the problem.">تسعير الوحدة قبل عرضها لا بعد تعثّرها، وقراءة صريحة حين يكون الجواب أن السعر هو المشكلة.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d2">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
+        <div>
+          <h3 data-en="Development and investment opportunities">تطوير واستثمار الفرص العقارية</h3>
+          <p data-en="We study the opportunity, put the numbers in writing, and match it to capital sized for it — a plot is not an opportunity until someone can carry it.">ندرس الفرصة، ونكتب أرقامها، ونربطها بسيولة على قدرها. الأرض ليست فرصة حتى يوجد من يحتملها.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ الرؤية ══ -->
+<section class="band paper vision" id="vision">
+  <div class="wrap">
+    <div class="rule rise"></div>
+    <q class="rise d1"><span data-en="To be a real estate partner worth trusting — one that turns opportunity into <b>value you can actually count</b>.">أن نكون شريكًا عقاريًا موثوقًا، نحوّل الفرص العقارية إلى <b>قيمة حقيقية</b>.</span></q>
+  </div>
+</section>
+
+<!-- ══ التواصل ══ -->
+<section class="band" id="contact">
+  <div class="wrap">
+    <div class="eyebrow rise"><span data-en="Get in touch">التواصل</span></div>
+    <h2 class="rise d1"><span data-en="One message is enough to start">رسالة واحدة تكفي للبداية</span></h2>
+    <p class="band-intro rise d2"><span data-en="Tell us the property or what you are looking for. You get a reply within 24 hours — including when the reply is that we have nothing suitable yet.">أخبرنا بالعقار أو بما تبحث عنه، ويصلك الرد خلال ٢٤ ساعة — حتى حين يكون الرد أنه لا يوجد لدينا ما يناسبك بعد.</span></p>
+
+    <div class="contact-grid">
+      <a class="cta-wa rise d3" href="https://wa.me/966539230875" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>
+        <span>
+          <span class="t" data-en="Message us on WhatsApp">راسلنا على واتساب</span><br>
+          <span class="s num">0539230875</span>
+        </span>
+      </a>
+
+      <a class="cta-tel rise d4" href="tel:+966539230875">
+        <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1 1 .4 1.9.7 2.8a2 2 0 01-.5 2.1L8.1 9.9a16 16 0 006 6l1.3-1.2a2 2 0 012.1-.5c.9.3 1.8.6 2.8.7a2 2 0 011.7 2z"/></svg></span>
+        <span>
+          <span class="t" data-en="Or call directly">أو اتصل مباشرة</span><br>
+          <span class="s num">0539230875</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ══ التذييل ══ -->
+<footer>
+  <div class="wrap">
+    <dl class="foot-grid">
+      <div><dt data-en="Establishment">المنشأة</dt><dd data-en="Bina Al-Sharq Al-Mumayaz Real Estate Services">مؤسسة بناء الشرق المميز للخدمات العقارية</dd></div>
+      <div><dt data-en="Commercial registration">السجل التجاري</dt><dd class="num">7055013459</dd></div>
+      <div><dt data-en="Brokerage licence (FAL)">رخصة الوساطة (فال)</dt><dd class="pending" data-en="Published once issued">تُنشر فور صدورها</dd></div>
+      <div><dt data-en="Location">الموقع</dt><dd data-en="Jubail, Eastern Province, Saudi Arabia">الجبيل، المنطقة الشرقية، المملكة العربية السعودية</dd></div>
+      <div><dt data-en="Contact">التواصل</dt><dd class="num">0539230875</dd></div>
+    </dl>
+    <div class="foot-end">
+      <span data-en="© 2026 Bina Al-Sharq Al-Mumayaz Real Estate Services. All rights reserved.">© ٢٠٢٦ مؤسسة بناء الشرق المميز للخدمات العقارية. جميع الحقوق محفوظة.</span>
+      <span class="spacer"></span>
+      <button class="ghost" onclick="window.print()" type="button" data-en="Print this page">طباعة الصفحة</button>
+    </div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/966539230875" target="_blank" rel="noopener" aria-label="واتساب">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>
+</a>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"RealEstateAgent",
+  "name":"مؤسسة بناء الشرق المميز للخدمات العقارية",
+  "alternateName":"Bina Al-Sharq Al-Mumayaz Real Estate Services",
+  "description":"مؤسسة سعودية للخدمات العقارية في الجبيل: الوساطة العقارية بيعًا وشراءً وتأجيرًا، والتسويق العقاري، وإدارة وتشغيل الأملاك، والاستشارات، وتطوير واستثمار الفرص العقارية.",
+  "telephone":"+966539230875",
+  "areaServed":{"@type":"City","name":"الجبيل"},
+  "address":{"@type":"PostalAddress","addressLocality":"الجبيل","addressRegion":"المنطقة الشرقية","addressCountry":"SA"},
+  "identifier":{"@type":"PropertyValue","name":"السجل التجاري","value":"7055013459"},
+  "knowsLanguage":["ar","en"]
+}
+</script>
+
+<script>
+/* ── كشف عند التمرير ─────────────────────────────────────── */
+(function(){
+  var items = document.querySelectorAll('.rise');
+  if(!('IntersectionObserver' in window) ||
+     window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(n){ n.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{ threshold:.14, rootMargin:'0px 0px -8% 0px' });
+  items.forEach(function(n){ io.observe(n); });
+  /* تسلسل التحميل: البطل يظهر فورًا دون انتظار التمرير */
+  requestAnimationFrame(function(){
+    document.querySelectorAll('.hero .rise').forEach(function(n){ n.classList.add('in'); });
+  });
+})();
+
+/* ── نسخ رقم السجل ───────────────────────────────────────── */
+(function(){
+  var btn = document.getElementById('copyBtn'), no = document.getElementById('crNo');
+  if(!btn) return;
+  btn.addEventListener('click', function(){
+    var txt = no.textContent.trim(), done = function(){
+      var old = btn.textContent;
+      btn.textContent = (document.documentElement.lang === 'en') ? 'Copied' : 'نُسخ';
+      setTimeout(function(){ btn.textContent = old; }, 1600);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done, done);
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done();
+    }
+  });
+})();
+
+/* ── العربية / English ───────────────────────────────────── */
+(function(){
+  var btn = document.getElementById('langBtn');
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.setAttribute('data-ar', n.innerHTML); });
+
+  function apply(lang){
+    var en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'ar';
+    document.documentElement.dir  = en ? 'ltr' : 'rtl';
+    nodes.forEach(function(n){
+      n.innerHTML = en ? n.getAttribute('data-en') : n.getAttribute('data-ar');
+    });
+    btn.textContent = en ? 'العربية' : 'English';
+    document.title = en
+      ? 'Bina Al-Sharq Al-Mumayaz Real Estate Services — Jubail'
+      : 'مؤسسة بناء الشرق المميز للخدمات العقارية — الجبيل';
+    document.querySelectorAll('.pair .arrow').forEach(function(a){ a.textContent = en ? '→' : '←'; });
+    try{ localStorage.setItem('bsm:lang', lang); }catch(e){}
+  }
+
+  btn.addEventListener('click', function(){
+    apply(document.documentElement.lang === 'en' ? 'ar' : 'en');
+  });
+
+  var saved = null;
+  try{ saved = localStorage.getItem('bsm:lang'); }catch(e){}
+  if(saved === 'en') apply('en');
+})();
+</script>
+</body>
+</html>
