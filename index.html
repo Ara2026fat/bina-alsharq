@@ -278,6 +278,19 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
   .credential,.svc,.cta-wa,.cta-tel,.pair .arrow{transition:none}
 }
 
+/* ── تصحيح الجوال: البطاقة ضيّقة، فينزل الرقم وزر النسخ سطرًا كاملًا ── */
+@media(max-width:560px){
+  .credential{padding:26px 20px 22px}
+  .cred-row{flex-wrap:wrap;row-gap:2px}
+  .cred-row dt{min-width:88px;font-size:12px}
+  .cred-row dd{font-size:15px}
+  .cred-row dd.cr{flex:1 0 100%;font-size:26px;margin-top:4px}
+  .copy{margin-inline-start:auto;padding:5px 14px;font-size:12px}
+  /* الزر العائم كان يغطّي حافة البطاقة */
+  .fab{bottom:16px;inset-inline-end:14px;width:54px;height:54px;border-radius:17px}
+  .fab svg{width:27px;height:27px}
+}
+
 /* ── الطباعة: الصفحة تُطبع كوثيقة للملف الرسمي ──────────────── */
 @media print{
   body{background:#fff;color:#000;font-size:12pt}
