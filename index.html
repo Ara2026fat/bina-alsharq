@@ -312,6 +312,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
 }
 .fld:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 3px rgba(10,79,69,.1)}
 .fld::placeholder{color:rgba(8,17,15,.34);font-weight:400}
+select.fld{appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,rgba(8,17,15,.45) 50%),
+                   linear-gradient(135deg,rgba(8,17,15,.45) 50%,transparent 50%);
+  background-position:calc(0% + 18px) calc(50% + 2px),calc(0% + 23px) calc(50% + 2px);
+  background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-inline-start:38px}
+html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),calc(100% - 18px) calc(50% + 2px);
+  padding-inline-start:15px;padding-inline-end:38px}
 .two-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .chips-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
 .step{display:none}
@@ -583,21 +590,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
 
         <div class="q">
           <label><i>٤</i><span data-en="District">الحي</span></label>
-          <input class="fld" id="hood" placeholder="اكتب الحي، أو اختر من الأسفل" data-ph-en="Type the district, or pick one below">
-          <div class="chips-row" data-g="hood">
-            <button type="button" class="opt sm" data-v="البلد">البلد</button>
-            <button type="button" class="opt sm" data-v="الضاحية">الضاحية</button>
-            <button type="button" class="opt sm" data-v="الدخل">الدخل</button>
-            <button type="button" class="opt sm" data-v="الحمراء">الحمراء</button>
-            <button type="button" class="opt sm" data-v="المرقاب">المرقاب</button>
-            <button type="button" class="opt sm" data-v="الدانة">الدانة</button>
-            <button type="button" class="opt sm" data-v="الجوهرة">الجوهرة</button>
-            <button type="button" class="opt sm" data-v="الضباب">الضباب</button>
-            <button type="button" class="opt sm" data-v="الخالدية">الخالدية</button>
-            <button type="button" class="opt sm" data-v="اليرموك">اليرموك</button>
-            <button type="button" class="opt sm" data-v="الواحة">الواحة</button>
-            <button type="button" class="opt sm" data-v="البحر">البحر</button>
-          </div>
+          <select class="fld" id="hoodSel">
+            <option value="">اختر الحي</option>
+            <optgroup label="الجبيل البلد"><option>طيبة</option><option>اليرموك</option><option>الدانة</option><option>صناعية العريفي</option><option>مخطط غرب المزارع</option><option>الحمراء</option><option>عبد اللطيف جميل</option><option>الواحة</option><option>الخالدية</option><option>الذهب</option><option>المرقاب</option><option>الجوهرة</option><option>الروضة</option><option>غرناطة</option><option>البستان</option><option>الصفاة</option><option>قرطبة</option><option>اشبيلية</option><option>العزيزية</option><option>السلام</option><option>الضباب</option><option>الطوية</option><option>التعاون</option></optgroup>
+            <optgroup label="الجبيل الصناعية"><option>الفيحاء</option><option>الفردوس</option><option>طيبة (الصناعية)</option><option>الحويلات</option><option>الأندلس</option><option>الأحساء</option><option>الخليج</option><option>المطرفية</option><option>الشاطئ</option><option>اللؤلؤ</option><option>العلا</option><option>الطائف</option><option>مكة</option><option>الحجاز</option><option>الرياض</option><option>نجد</option><option>دارين</option><option>ينبع</option><option>القدس</option><option>جلمودة</option></optgroup>
+            <option value="__other">حي آخر — أكتبه بنفسي</option>
+          </select>
+          <input class="fld" id="hood" style="display:none;margin-top:9px" placeholder="اكتب اسم الحي" data-ph-en="Type the district name">
         </div>
 
         <div class="q" id="qBudget">
@@ -825,6 +824,13 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
     v=String(v||'').replace(/\D/g,'');
     return v?Number(v).toLocaleString('en-US'):'';
   }
+
+  /* القائمة تملأ الحقل، و«حي آخر» يفتح الكتابة الحرة */
+  $('hoodSel').addEventListener('change',function(){
+    var v=this.value;
+    if(v==='__other'){ $('hood').style.display=''; $('hood').value=''; $('hood').focus(); }
+    else { $('hood').style.display='none'; $('hood').value=v; }
+  });
 
   $('sendBtn').addEventListener('click',function(){
     if(!pick.role||!pick.type){ $('warn').classList.add('show'); return; }
