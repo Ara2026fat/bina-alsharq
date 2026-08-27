@@ -80,6 +80,15 @@ a{color:inherit;text-decoration:none}
 }
 .wa-sm:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(201,162,39,.28)}
 .wa-sm svg{width:15px;height:15px}
+.ask{
+  display:inline-flex;align-items:center;gap:7px;white-space:nowrap;
+  border:1px solid rgba(201,162,39,.5);border-radius:999px;padding:7px 14px;
+  font-size:13px;font-weight:600;color:var(--gold);
+  transition:background .25s,transform .2s;
+}
+.ask:hover{background:rgba(201,162,39,.12);transform:translateY(-1px)}
+.ask svg{width:15px;height:15px;flex:0 0 auto}
+@media(max-width:520px){.ask span{display:none}.ask{padding:8px 11px}}
 @media(max-width:640px){.mark span{display:none}.wa-sm{padding:8px 13px}}
 
 /* ── البطل ─────────────────────────────────────────────────── */
@@ -293,7 +302,11 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
 }
 
 /* ── نموذج الاستقبال: بالضغط لا بالكتابة ─────────────────────── */
-.req{margin-top:clamp(28px,4.5vw,42px)}
+.req{margin-top:clamp(28px,4.5vw,42px);border-radius:20px;transition:box-shadow .6s}
+#request{scroll-margin-top:74px}
+#request:target .req{box-shadow:0 0 0 3px rgba(201,162,39,.5);animation:cue 1.6s ease-out}
+@keyframes cue{0%{box-shadow:0 0 0 0 rgba(201,162,39,.65)}
+  70%{box-shadow:0 0 0 14px rgba(201,162,39,0)}100%{box-shadow:0 0 0 0 rgba(201,162,39,0)}}
 .q{margin-bottom:22px}
 .q>label{display:block;font-size:13px;font-weight:600;color:rgba(8,17,15,.55);margin-bottom:10px}
 .q>label i{font-style:normal;color:var(--jade);font-weight:700;margin-inline-end:6px}
@@ -395,6 +408,10 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     </a>
     <div class="spacer"></div>
     <button class="ghost" id="langBtn" type="button">English</button>
+    <a class="ask" href="#request" aria-label="اطلب">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a2 2 0 012 2v14a2 2 0 01-2 2H9a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg>
+      <span data-en="Request">اطلب</span>
+    </a>
     <a class="wa-sm" href="https://wa.me/966539230875" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>
       <span data-en="WhatsApp">واتساب</span>
@@ -446,90 +463,6 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       </dl>
       <p class="cred-note" data-en="Regulated real estate activity is practised in accordance with the requirements of the Real Estate General Authority. Licence numbers are published here once issued.">تُمارَس الأنشطة العقارية المنظَّمة وفق متطلبات الهيئة العامة للعقار، وتُنشر أرقام التراخيص في هذه الصفحة فور صدورها.</p>
     </div>
-  </div>
-</section>
-
-<!-- ══ شريط الالتزام ══ -->
-<section class="pledge">
-  <div class="wrap">
-    <p class="rise"><span data-en="A weekly report — even in a week when nothing happened.">تقرير أسبوعي حتى لو لم يحدث شيء</span></p>
-    <small class="rise d1"><span data-en="It is the one promise that does not need something to happen in order to be kept. Silence is not a service.">هو الوعد الوحيد الذي لا يحتاج أن يحدث شيء لنفي به. الصمت ليس خدمة.</span></small>
-  </div>
-</section>
-
-<!-- ══ الوعود ══ -->
-<section class="band paper" id="promises">
-  <div class="wrap">
-    <div class="eyebrow rise"><span data-en="What you get">ما تحصل عليه</span></div>
-    <h2 class="rise d1"><span data-en="Six situations, six clear commitments">ستة مواقف، وستة التزامات محدَّدة</span></h2>
-    <p class="band-intro rise d2"><span data-en="Not slogans. Each line is a job we take on, with a named outcome and a stated timeframe agreed before we begin.">ليست شعارات. كل سطر عمل نتولّاه، بنتيجة مسمّاة ومدة متفق عليها قبل أن نبدأ.</span></p>
-
-    <div class="pairs">
-      <div class="pair rise"><span class="when" data-en="You have a property to sell">عندك عقار للبيع</span><span class="arrow">←</span><span class="then" data-en="We look for the buyer">نبحث لك عن المشتري</span></div>
-      <div class="pair rise"><span class="when" data-en="You want to buy">تريد الشراء</span><span class="arrow">←</span><span class="then" data-en="We look for the property">نبحث لك عن العقار</span></div>
-      <div class="pair rise"><span class="when" data-en="You have a property to rent out">عندك عقار للإيجار</span><span class="arrow">←</span><span class="then" data-en="We look for the tenant">نبحث لك عن المستأجر</span></div>
-      <div class="pair rise"><span class="when" data-en="You are looking for a home">تبحث عن سكن</span><span class="arrow">←</span><span class="then" data-en="We shortlist what fits you">نفرز لك ما يناسبك</span></div>
-      <div class="pair rise"><span class="when" data-en="You own properties">عندك أملاك</span><span class="arrow">←</span><span class="then" data-en="We manage, collect and account">نديرها ونحصّل ونحاسب</span></div>
-      <div class="pair rise"><span class="when" data-en="You have capital to place">عندك سيولة</span><span class="arrow">←</span><span class="then" data-en="We look for the opportunity">نبحث لك عن الفرصة</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ الخدمات ══ -->
-<section class="band" id="services">
-  <div class="wrap">
-    <div class="eyebrow rise"><span data-en="Services">خدماتنا</span></div>
-    <h2 class="rise d1"><span data-en="Five services, and what each one actually does">خمس خدمات، وما تعنيه كل واحدة عمليًا</span></h2>
-
-    <div class="services">
-      <article class="svc rise">
-        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>
-        <div>
-          <h3 data-en="Brokerage — sale, purchase and leasing">الوساطة العقارية: بيع وشراء وتأجير</h3>
-          <p data-en="We represent one side of a transaction and say which side from the first call. Every viewing, offer and counter-offer is recorded, so the negotiation has a history rather than a recollection.">نمثّل طرفًا واحدًا في الصفقة، ونقول أي طرف من أول مكالمة. كل معاينة وعرض وعرض مضاد يُسجَّل، فيصير للتفاوض سجلّ لا رواية.</p>
-        </div>
-      </article>
-
-      <article class="svc rise d1">
-        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l16-7v16L3 13z"/><path d="M6 12v5a2 2 0 002 2h1"/></svg></span>
-        <div>
-          <h3 data-en="Marketing and sales management">التسويق العقاري وإدارة المبيعات</h3>
-          <p data-en="Publishing chosen per property, not everywhere at once — and enquiries are screened before they reach you, so you meet serious buyers only.">نشر يُختار لكل عقار لا نشر في كل مكان دفعة واحدة، وفرز للاستفسارات قبل أن تصلك، فلا تقابل إلا الجادّين.</p>
-        </div>
-      </article>
-
-      <article class="svc rise d1">
-        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M9 17h6"/></svg></span>
-        <div>
-          <h3 data-en="Property management and operation">إدارة وتشغيل الأملاك</h3>
-          <p data-en="Leases, instalment schedules, arrears follow-up, maintenance and expenses — closing with a periodic owner statement: collected, minus your costs, minus our fee.">عقود وجداول دفعات ومتابعة متأخرات وصيانة ومصروفات، تُختم بكشف حساب دوري للمالك: المحصَّل ناقص مصروفاتك ناقص أتعابنا.</p>
-        </div>
-      </article>
-
-      <article class="svc rise d2">
-        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
-        <div>
-          <h3 data-en="Advisory and real estate solutions">الاستشارات والحلول العقارية</h3>
-          <p data-en="Pricing a unit before it goes to market instead of after it stalls, and an honest reading when the answer is that the price is the problem.">تسعير الوحدة قبل عرضها لا بعد تعثّرها، وقراءة صريحة حين يكون الجواب أن السعر هو المشكلة.</p>
-        </div>
-      </article>
-
-      <article class="svc rise d2">
-        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
-        <div>
-          <h3 data-en="Development and investment opportunities">تطوير واستثمار الفرص العقارية</h3>
-          <p data-en="We study the opportunity, put the numbers in writing, and match it to capital sized for it — a plot is not an opportunity until someone can carry it.">ندرس الفرصة، ونكتب أرقامها، ونربطها بسيولة على قدرها. الأرض ليست فرصة حتى يوجد من يحتملها.</p>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ══ الرؤية ══ -->
-<section class="band paper vision" id="vision">
-  <div class="wrap">
-    <div class="rule rise"></div>
-    <q class="rise d1"><span data-en="To be a real estate partner worth trusting — one that turns opportunity into <b>value you can actually count</b>.">أن نكون شريكًا عقاريًا موثوقًا، نحوّل الفرص العقارية إلى <b>قيمة حقيقية</b>.</span></q>
   </div>
 </section>
 
@@ -654,6 +587,90 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- ══ شريط الالتزام ══ -->
+<section class="pledge">
+  <div class="wrap">
+    <p class="rise"><span data-en="A weekly report — even in a week when nothing happened.">تقرير أسبوعي حتى لو لم يحدث شيء</span></p>
+    <small class="rise d1"><span data-en="It is the one promise that does not need something to happen in order to be kept. Silence is not a service.">هو الوعد الوحيد الذي لا يحتاج أن يحدث شيء لنفي به. الصمت ليس خدمة.</span></small>
+  </div>
+</section>
+
+<!-- ══ الوعود ══ -->
+<section class="band paper" id="promises">
+  <div class="wrap">
+    <div class="eyebrow rise"><span data-en="What you get">ما تحصل عليه</span></div>
+    <h2 class="rise d1"><span data-en="Six situations, six clear commitments">ستة مواقف، وستة التزامات محدَّدة</span></h2>
+    <p class="band-intro rise d2"><span data-en="Not slogans. Each line is a job we take on, with a named outcome and a stated timeframe agreed before we begin.">ليست شعارات. كل سطر عمل نتولّاه، بنتيجة مسمّاة ومدة متفق عليها قبل أن نبدأ.</span></p>
+
+    <div class="pairs">
+      <div class="pair rise"><span class="when" data-en="You have a property to sell">عندك عقار للبيع</span><span class="arrow">←</span><span class="then" data-en="We look for the buyer">نبحث لك عن المشتري</span></div>
+      <div class="pair rise"><span class="when" data-en="You want to buy">تريد الشراء</span><span class="arrow">←</span><span class="then" data-en="We look for the property">نبحث لك عن العقار</span></div>
+      <div class="pair rise"><span class="when" data-en="You have a property to rent out">عندك عقار للإيجار</span><span class="arrow">←</span><span class="then" data-en="We look for the tenant">نبحث لك عن المستأجر</span></div>
+      <div class="pair rise"><span class="when" data-en="You are looking for a home">تبحث عن سكن</span><span class="arrow">←</span><span class="then" data-en="We shortlist what fits you">نفرز لك ما يناسبك</span></div>
+      <div class="pair rise"><span class="when" data-en="You own properties">عندك أملاك</span><span class="arrow">←</span><span class="then" data-en="We manage, collect and account">نديرها ونحصّل ونحاسب</span></div>
+      <div class="pair rise"><span class="when" data-en="You have capital to place">عندك سيولة</span><span class="arrow">←</span><span class="then" data-en="We look for the opportunity">نبحث لك عن الفرصة</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ الخدمات ══ -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="eyebrow rise"><span data-en="Services">خدماتنا</span></div>
+    <h2 class="rise d1"><span data-en="Five services, and what each one actually does">خمس خدمات، وما تعنيه كل واحدة عمليًا</span></h2>
+
+    <div class="services">
+      <article class="svc rise">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg></span>
+        <div>
+          <h3 data-en="Brokerage — sale, purchase and leasing">الوساطة العقارية: بيع وشراء وتأجير</h3>
+          <p data-en="We represent one side of a transaction and say which side from the first call. Every viewing, offer and counter-offer is recorded, so the negotiation has a history rather than a recollection.">نمثّل طرفًا واحدًا في الصفقة، ونقول أي طرف من أول مكالمة. كل معاينة وعرض وعرض مضاد يُسجَّل، فيصير للتفاوض سجلّ لا رواية.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d1">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l16-7v16L3 13z"/><path d="M6 12v5a2 2 0 002 2h1"/></svg></span>
+        <div>
+          <h3 data-en="Marketing and sales management">التسويق العقاري وإدارة المبيعات</h3>
+          <p data-en="Publishing chosen per property, not everywhere at once — and enquiries are screened before they reach you, so you meet serious buyers only.">نشر يُختار لكل عقار لا نشر في كل مكان دفعة واحدة، وفرز للاستفسارات قبل أن تصلك، فلا تقابل إلا الجادّين.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d1">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M9 17h6"/></svg></span>
+        <div>
+          <h3 data-en="Property management and operation">إدارة وتشغيل الأملاك</h3>
+          <p data-en="Leases, instalment schedules, arrears follow-up, maintenance and expenses — closing with a periodic owner statement: collected, minus your costs, minus our fee.">عقود وجداول دفعات ومتابعة متأخرات وصيانة ومصروفات، تُختم بكشف حساب دوري للمالك: المحصَّل ناقص مصروفاتك ناقص أتعابنا.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d2">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span>
+        <div>
+          <h3 data-en="Advisory and real estate solutions">الاستشارات والحلول العقارية</h3>
+          <p data-en="Pricing a unit before it goes to market instead of after it stalls, and an honest reading when the answer is that the price is the problem.">تسعير الوحدة قبل عرضها لا بعد تعثّرها، وقراءة صريحة حين يكون الجواب أن السعر هو المشكلة.</p>
+        </div>
+      </article>
+
+      <article class="svc rise d2">
+        <span class="svc-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></span>
+        <div>
+          <h3 data-en="Development and investment opportunities">تطوير واستثمار الفرص العقارية</h3>
+          <p data-en="We study the opportunity, put the numbers in writing, and match it to capital sized for it — a plot is not an opportunity until someone can carry it.">ندرس الفرصة، ونكتب أرقامها، ونربطها بسيولة على قدرها. الأرض ليست فرصة حتى يوجد من يحتملها.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══ الرؤية ══ -->
+<section class="band paper vision" id="vision">
+  <div class="wrap">
+    <div class="rule rise"></div>
+    <q class="rise d1"><span data-en="To be a real estate partner worth trusting — one that turns opportunity into <b>value you can actually count</b>.">أن نكون شريكًا عقاريًا موثوقًا، نحوّل الفرص العقارية إلى <b>قيمة حقيقية</b>.</span></q>
   </div>
 </section>
 
@@ -842,7 +859,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     'دفعة واحدة':'One payment','دفعتين':'Two payments','أكثر من دفعتين':'More than two','تمويل عقاري':'Mortgage'};
   function drawPay(){
     var g=pick.role==='مالك'?pick.oPurpose:pick.sPurpose;
-    if(!g||g==='إدارة أملاك'){ $('qPay').style.display='none'; pick.pay=null; return; }
+    if(!g||g==='إدارة أملاك'){ $('qPay').style.display='none'; pick.pay=null; renumber(); return; }
     var sale=/شراء|بيع/.test(g), list=PAY[sale?'sale':'rent'];
     var en=document.documentElement.lang==='en';
     $('lblPay').textContent = sale?(en?'How will it be paid?':'طريقة الشراء')
@@ -852,7 +869,26 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       return '<button type="button" class="opt sm'+(pick.pay===v?' on':'')+'" data-v="'+v+'">'+
         (en?PAY_EN[v]:v)+'</button>';}).join('');
     $('qPay').style.display='';
+    renumber();
   }
+
+  /* رقم السؤال يتبع ما يراه الزائر لا ما كُتب في الشيفرة.
+     إخفاء سؤال كان يترك فجوة في العدّ فتبدو الصفحة ناقصة. */
+  function renumber(){
+    if(!req.querySelectorAll)return;
+    var qs=req.querySelectorAll('.q'), en=document.documentElement.lang==='en', n=0;
+    for(var i=0;i<qs.length;i++){
+      var q=qs[i], mark=q.querySelector('i');
+      if(!mark)continue;
+      if(q.style.display==='none')continue;
+      var st=q.closest?q.closest('.step'):null;
+      if(st&&st.className.indexOf('show')<0)continue;
+      n++;
+      mark.textContent = en ? String(n)
+        : String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.charAt(+d);});
+    }
+  }
+  window.renumberForm=renumber;
 
   function branch(){
     var owner=pick.role==='مالك';
@@ -863,11 +899,12 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     $('qBudget').style.display=owner?'none':'';
     $('qPrice').style.display=owner?'':'none';
     /* الأرض والمستودع والمحل بلا غرف */
-    rooms(); drawPay();
+    rooms(); drawPay(); renumber();
   }
   function rooms(){
     var noRooms=['أرض','مستودع','محل','مكتب'].indexOf(pick.type)>-1;
     $('qRooms').style.display=noRooms?'none':'';
+    renumber();
   }
   req.addEventListener('click',function(e){
     var b=e.target.closest('.opt');
@@ -936,6 +973,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       ? 'Bina Al-Sharq Al-Mumayaz Real Estate Services — Jubail'
       : 'مؤسسة بناء الشرق المميز للخدمات العقارية — الجبيل';
     document.querySelectorAll('.pair .arrow').forEach(function(a){ a.textContent = en ? '→' : '←'; });
+    if(window.renumberForm)window.renumberForm();
     try{ localStorage.setItem('bsm:lang', lang); }catch(e){}
   }
 
