@@ -8,15 +8,24 @@
 <meta name="theme-color" content="#08110F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="مؤسسة بناء الشرق المميز للخدمات العقارية">
-<meta property="og:description" content="المكتب التقليدي ينتظر العميل. نحن نتحرك. خدمات عقارية في الجبيل — وساطة، تسويق، إدارة أملاك، استشارات.">
+<meta property="og:description" content="لا ننتظر وصول العميل المناسب، بل نعمل على الوصول إليه. خدمات عقارية في الجبيل — وساطة، تسويق، إدارة أملاك، استشارات.">
 <meta property="og:locale" content="ar_SA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A4F45'/%3E%3Cpath d='M32 12l18 11v18L32 52 14 41V23z' fill='none' stroke='%23C9A227' stroke-width='3'/%3E%3Cpath d='M32 26v14M25 33h14' stroke='%23C9A227' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
+/* ── الخط السعودي (وزارة الثقافة) ──────────────────────────────
+   يكفي وضع ملف الخط في مجلد fonts/ باسم saudi.woff2 أو saudi.ttf
+   لينشط تلقائيًا. وإن لم يوجد الملف، يعمل المتصفح بالخط البديل
+   دون أي خطأ يظهر للزائر.
+   تنبيه: راجع اتفاقية ترخيص الوزارة قبل رفع ملف الخط على خادم عام.
+─────────────────────────────────────────────────────────────── */
+@font-face{
+  font-family:"Saudi";
+  src:url("fonts/saudi.woff2") format("woff2"),
+      url("fonts/saudi.ttf")   format("truetype"),
+      url("fonts/saudi.otf")   format("opentype");
+  font-weight:100 900;font-display:swap;
+}
 :root{
   --ink:#08110F;          /* أسود مائل للأخضر — أرضية الصفحة */
   --jade:#0A4F45;         /* الأخضر الحاكم */
@@ -26,15 +35,20 @@
   --paper:#F6F4EF;
   --line:rgba(232,226,211,.16);
   --mute:rgba(246,244,239,.62);
-  --display:"Reem Kufi","SF Arabic",serif;
-  --body:"IBM Plex Sans Arabic","SF Arabic",-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif;
+  /* خطوط النظام: لا تُحمَّل من أي خادم، ويختار كل جهاز أفضل خط عربي عنده.
+     آيفون ← SF Arabic · أندرويد ← Noto · ويندوز ← Segoe UI
+     و"Saudi" في المقدمة يبقى شاغرًا: إن رُفع ملف الخط السعودي نشط فورًا. */
+  --sys:-apple-system,BlinkMacSystemFont,"SF Arabic","SF Pro Arabic",system-ui,
+        "Segoe UI","Noto Sans Arabic","Noto Naskh Arabic",Roboto,"Droid Arabic Naskh",Tahoma,Arial,sans-serif;
+  --display:"Saudi",var(--sys);
+  --body:var(--sys);
   --wrap:1120px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   background:var(--ink);color:var(--paper);font-family:var(--body);
-  font-size:17px;line-height:1.85;font-weight:300;
+  font-size:17px;line-height:1.85;font-weight:400;
   -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 .num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate;font-feature-settings:"tnum"}
@@ -49,7 +63,7 @@ a{color:inherit;text-decoration:none}
   border-bottom:1px solid var(--line);
 }
 .topbar .wrap{display:flex;align-items:center;gap:14px;height:62px}
-.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:15.5px;letter-spacing:.01em}
+.mark{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:700;font-size:15.5px;letter-spacing:-.005em}
 .mark svg{width:26px;height:26px;flex:0 0 auto}
 .mark span{white-space:nowrap}
 .spacer{flex:1}
@@ -86,13 +100,13 @@ a{color:inherit;text-decoration:none}
 .eyebrow:after{content:"";height:1px;flex:1;max-width:150px;background:linear-gradient(to left,transparent,rgba(201,162,39,.5))}
 html[dir=ltr] .eyebrow:after{background:linear-gradient(to right,transparent,rgba(201,162,39,.5))}
 h1{
-  font-family:var(--display);font-weight:700;
-  font-size:clamp(2.15rem,6.4vw,4.15rem);line-height:1.16;letter-spacing:-.01em;
+  font-family:var(--display);font-weight:800;
+  font-size:clamp(2.05rem,6.1vw,3.95rem);line-height:1.2;letter-spacing:-.018em;
   max-width:16ch;
 }
 h1 em{font-style:normal;color:var(--gold)}
 .thesis{
-  font-family:var(--display);font-weight:500;
+  font-family:var(--display);font-weight:600;
   font-size:clamp(1.15rem,2.7vw,1.72rem);line-height:1.6;
   margin-top:26px;max-width:30ch;color:var(--sand);
 }
@@ -127,7 +141,7 @@ html[dir=ltr] .credential:after{background:linear-gradient(-135deg,rgba(201,162,
   position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding-bottom:16px;margin-bottom:18px;border-bottom:1px dashed rgba(201,162,39,.34);
 }
-.cred-head b{font-family:var(--display);font-weight:600;font-size:15px;letter-spacing:.02em}
+.cred-head b{font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.01em}
 .seal{
   width:38px;height:38px;border-radius:50%;border:1.5px solid rgba(201,162,39,.65);
   display:grid;place-items:center;color:var(--gold);flex:0 0 auto;
@@ -156,11 +170,11 @@ html[dir=ltr] .credential:after{background:linear-gradient(-135deg,rgba(201,162,
   border-block:1px solid rgba(201,162,39,.28);
 }
 .pledge p{
-  font-family:var(--display);font-weight:600;
-  font-size:clamp(1.35rem,4.1vw,2.5rem);line-height:1.45;text-align:center;max-width:20ch;margin-inline:auto;
+  font-family:var(--display);font-weight:800;letter-spacing:-.015em;
+  font-size:clamp(1.32rem,4vw,2.4rem);line-height:1.45;text-align:center;max-width:20ch;margin-inline:auto;
 }
 .pledge small{
-  display:block;margin-top:16px;font-family:var(--body);font-weight:300;
+  display:block;margin-top:16px;font-family:var(--body);font-weight:400;
   font-size:15px;color:rgba(246,244,239,.72);max-width:44ch;margin-inline:auto;text-align:center;line-height:1.8;
 }
 
@@ -171,8 +185,8 @@ html[dir=ltr] .credential:after{background:linear-gradient(-135deg,rgba(201,162,
 .band.paper .eyebrow:after{background:linear-gradient(to left,transparent,rgba(10,79,69,.4))}
 html[dir=ltr] .band.paper .eyebrow:after{background:linear-gradient(to right,transparent,rgba(10,79,69,.4))}
 h2{
-  font-family:var(--display);font-weight:600;
-  font-size:clamp(1.62rem,4.1vw,2.6rem);line-height:1.3;letter-spacing:-.005em;max-width:20ch;
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(1.58rem,3.9vw,2.5rem);line-height:1.32;letter-spacing:-.012em;max-width:20ch;
 }
 .band-intro{margin-top:16px;max-width:50ch;font-size:16.5px;color:var(--mute)}
 .band.paper .band-intro{color:rgba(8,17,15,.62)}
@@ -189,7 +203,7 @@ h2{
 .pair .arrow{color:var(--gold);font-size:19px;line-height:1;transition:transform .3s}
 .pair:hover .arrow{transform:translateX(-5px)}
 html[dir=ltr] .pair:hover .arrow{transform:translateX(5px)}
-.pair .then{font-family:var(--display);font-weight:600;font-size:clamp(1.02rem,2.3vw,1.32rem);color:var(--jade)}
+.pair .then{font-family:var(--display);font-weight:700;font-size:clamp(1.02rem,2.3vw,1.3rem);color:var(--jade)}
 @media(max-width:620px){
   .pair{grid-template-columns:1fr;gap:6px;padding:17px 4px}
   .pair .arrow{display:none}
@@ -209,7 +223,7 @@ html[dir=ltr] .pair:hover .arrow{transform:translateX(5px)}
   background:rgba(201,162,39,.11);border:1px solid rgba(201,162,39,.3);color:var(--gold);
 }
 .svc-ic svg{width:22px;height:22px}
-.svc h3{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.4;margin-bottom:6px}
+.svc h3{font-family:var(--display);font-weight:700;font-size:18.5px;line-height:1.45;margin-bottom:6px}
 .svc p{font-size:15.5px;color:var(--mute);line-height:1.8}
 @media(min-width:820px){.services{grid-template-columns:1fr 1fr}.svc:first-child{grid-column:1/-1}}
 @media(max-width:520px){.svc{padding:20px 18px;gap:15px}}
@@ -217,7 +231,7 @@ html[dir=ltr] .pair:hover .arrow{transform:translateX(5px)}
 /* ── الرؤية ────────────────────────────────────────────────── */
 .vision{text-align:center;position:relative}
 .vision q{
-  display:block;quotes:none;font-family:var(--display);font-weight:500;
+  display:block;quotes:none;font-family:var(--display);font-weight:600;
   font-size:clamp(1.35rem,3.9vw,2.35rem);line-height:1.62;max-width:22ch;margin:26px auto 0;
 }
 .vision q b{font-weight:700;color:var(--gold)}
@@ -234,7 +248,7 @@ html[dir=ltr] .pair:hover .arrow{transform:translateX(5px)}
 }
 .cta-wa:hover{transform:translateY(-3px);box-shadow:0 28px 56px -20px rgba(31,168,85,.8)}
 .cta-wa svg{width:34px;height:34px;flex:0 0 auto}
-.cta-wa .t{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.35}
+.cta-wa .t{font-family:var(--display);font-weight:700;font-size:18.5px;line-height:1.35}
 .cta-wa .s{font-size:19px;font-weight:600;letter-spacing:.04em;opacity:.95}
 .cta-tel{
   display:flex;align-items:center;gap:18px;padding:26px 26px;border-radius:18px;
@@ -243,7 +257,7 @@ html[dir=ltr] .pair:hover .arrow{transform:translateX(5px)}
 }
 .cta-tel:hover{border-color:rgba(201,162,39,.45);background:rgba(232,226,211,.06);transform:translateY(-3px)}
 .cta-tel .ic{width:34px;height:34px;color:var(--gold);flex:0 0 auto}
-.cta-tel .t{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.35}
+.cta-tel .t{font-family:var(--display);font-weight:700;font-size:18.5px;line-height:1.35}
 .cta-tel .s{font-size:19px;font-weight:500;letter-spacing:.04em;color:var(--gold)}
 
 /* ── التذييل ───────────────────────────────────────────────── */
@@ -251,7 +265,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
 .foot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
 .foot-grid dt{font-size:12px;color:rgba(246,244,239,.45);margin-bottom:5px}
 .foot-grid dd{font-size:15px;font-weight:500}
-.foot-grid dd.pending{color:rgba(246,244,239,.4);font-weight:300;font-size:14px}
+.foot-grid dd.pending{color:rgba(246,244,239,.4);font-weight:400;font-size:14px}
 .foot-end{
   margin-top:32px;padding-top:20px;border-top:1px solid var(--line);
   display:flex;flex-wrap:wrap;gap:14px;align-items:center;color:rgba(246,244,239,.45);font-size:13px;
@@ -331,7 +345,7 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
     <div>
       <div class="eyebrow rise d1"><span data-en="Registered establishment · Jubail, Eastern Province">منشأة سعودية مسجّلة · الجبيل، المنطقة الشرقية</span></div>
       <h1 class="rise d2"><span data-en="Bina Al-Sharq Al-Mumayaz Real Estate Services">مؤسسة بناء الشرق المميز للخدمات العقارية</span></h1>
-      <p class="thesis rise d3"><span data-en="A traditional office waits for the client. We move first.">المكتب التقليدي ينتظر العميل. نحن نتحرك.</span></p>
+      <p class="thesis rise d3"><span data-en="We don’t wait for the right client to arrive — we go out and reach them.">لا ننتظر وصول العميل المناسب، بل نعمل على الوصول إليه</span></p>
       <p class="lede rise d4"><span data-en="We handle brokerage, marketing, property management and advisory in Jubail — and we record every step, so what happened is never a matter of memory.">وساطة وتسويق وإدارة أملاك واستشارات في الجبيل. نوثّق كل خطوة، فما جرى لا يبقى رهن الذاكرة.</span></p>
     </div>
 
