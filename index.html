@@ -292,6 +292,59 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
   .credential,.svc,.cta-wa,.cta-tel,.pair .arrow{transition:none}
 }
 
+/* ── نموذج الاستقبال: بالضغط لا بالكتابة ─────────────────────── */
+.req{margin-top:clamp(28px,4.5vw,42px)}
+.q{margin-bottom:22px}
+.q>label{display:block;font-size:13px;font-weight:600;color:rgba(8,17,15,.55);margin-bottom:10px}
+.q>label i{font-style:normal;color:var(--jade);font-weight:700;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{
+  border:1px solid rgba(8,17,15,.16);background:#fff;color:var(--ink);
+  border-radius:11px;padding:11px 16px;font-size:15px;font-weight:500;
+  font-family:inherit;cursor:pointer;transition:all .2s;line-height:1.3;
+}
+.opt:hover{border-color:var(--jade)}
+.opt.on{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
+.opt.sm{padding:8px 13px;font-size:13.5px;font-weight:400;border-radius:9px}
+.fld{
+  width:100%;border:1px solid rgba(8,17,15,.16);background:#fff;color:var(--ink);
+  border-radius:11px;padding:13px 15px;font-size:16px;font-family:inherit;font-weight:500;
+}
+.fld:focus{outline:none;border-color:var(--jade);box-shadow:0 0 0 3px rgba(10,79,69,.1)}
+.fld::placeholder{color:rgba(8,17,15,.34);font-weight:400}
+.two-f{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chips-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.step{display:none}
+.step.show{display:block;animation:slideIn .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes slideIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.send{
+  width:100%;border:0;border-radius:15px;padding:18px;cursor:pointer;
+  background:linear-gradient(135deg,#1FA855,#0F7A3C);color:#fff;
+  font-family:inherit;font-size:17px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:11px;
+  box-shadow:0 16px 36px -16px rgba(31,168,85,.65);transition:transform .2s,box-shadow .25s;
+}
+.send:hover{transform:translateY(-2px);box-shadow:0 22px 44px -16px rgba(31,168,85,.75)}
+.send:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.send svg{width:21px;height:21px}
+.priv{font-size:13px;color:rgba(8,17,15,.52);margin-top:13px;line-height:1.75;text-align:center}
+.warn{font-size:13.5px;color:#A8422A;margin-top:11px;font-weight:600;display:none}
+.warn.show{display:block}
+@media(max-width:520px){.two-f{grid-template-columns:1fr}}
+
+/* ── الإفصاح النظامي في التذييل ──────────────────────────────── */
+.legal{border-top:1px solid var(--line);margin-top:26px;padding-top:20px}
+.legal summary{
+  cursor:pointer;font-size:14px;font-weight:600;color:rgba(246,244,239,.8);
+  list-style:none;display:flex;align-items:center;gap:8px;
+}
+.legal summary::-webkit-details-marker{display:none}
+.legal summary:before{content:"+";color:var(--gold);font-size:17px;line-height:1}
+.legal[open] summary:before{content:"–"}
+.legal .body{font-size:13.5px;color:rgba(246,244,239,.58);line-height:1.9;margin-top:14px;max-width:70ch}
+.legal .body h4{font-size:13.5px;color:var(--gold);font-weight:600;margin:15px 0 4px}
+.legal .body h4:first-child{margin-top:0}
+
 /* ── تصحيح الجوال: البطاقة ضيّقة، فينزل الرقم وزر النسخ سطرًا كاملًا ── */
 @media(max-width:560px){
   .credential{padding:26px 20px 22px}
@@ -308,7 +361,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
 /* ── الطباعة: الصفحة تُطبع كوثيقة للملف الرسمي ──────────────── */
 @media print{
   body{background:#fff;color:#000;font-size:12pt}
-  .topbar,.fab,.copy,.ghost,.pledge small{display:none!important}
+  .topbar,.fab,.copy,.ghost,.pledge small,#request,.send{display:none!important}
+  .legal .body{display:block!important}
+  .legal summary{color:#0A4F45}.legal .body,.legal .body h4{color:#000}
   .hero:before,.credential:before,.credential:after{display:none}
   .credential{background:#fff;border:1.5pt solid #0A4F45;box-shadow:none;color:#000}
   .cred-row dd.cr,.seal,.eyebrow{color:#0A4F45}
@@ -469,6 +524,128 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
   </div>
 </section>
 
+<!-- ══ نموذج الاستقبال ══ -->
+<section class="band paper" id="request">
+  <div class="wrap">
+    <div class="eyebrow rise"><span data-en="Start here">ابدأ من هنا</span></div>
+    <h2 class="rise d1"><span data-en="Tell us what you need — in half a minute">أخبرنا بطلبك في نصف دقيقة</span></h2>
+    <p class="band-intro rise d2"><span data-en="Tap the answers. We build the message for you and open WhatsApp — you send it as it is. Nothing is stored on this site.">اضغط على الإجابات، ونحن نكتب الرسالة ونفتح واتساب، فترسلها كما هي. لا يُحفظ شيء على هذا الموقع.</span></p>
+
+    <div class="req rise d3" id="req">
+
+      <div class="q">
+        <label><i>١</i><span data-en="Which are you?">أنت؟</span></label>
+        <div class="opts" data-g="role">
+          <button type="button" class="opt" data-v="مالك" data-en="I have a property">عندي عقار</button>
+          <button type="button" class="opt" data-v="باحث" data-en="I'm looking for a property">أبحث عن عقار</button>
+        </div>
+      </div>
+
+      <!-- فرع المالك -->
+      <div class="step" id="sOwner">
+        <div class="q">
+          <label><i>٢</i><span data-en="What do you want to do with it?">ماذا تريد له؟</span></label>
+          <div class="opts" data-g="oPurpose">
+            <button type="button" class="opt" data-v="بيع" data-en="Sell">بيع</button>
+            <button type="button" class="opt" data-v="تأجير" data-en="Rent out">تأجير</button>
+            <button type="button" class="opt" data-v="إدارة أملاك" data-en="Have it managed">إدارة الأملاك</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- فرع الباحث -->
+      <div class="step" id="sSeeker">
+        <div class="q">
+          <label><i>٢</i><span data-en="Are you buying or renting?">تشتري أم تستأجر؟</span></label>
+          <div class="opts" data-g="sPurpose">
+            <button type="button" class="opt" data-v="شراء" data-en="Buying">شراء</button>
+            <button type="button" class="opt" data-v="إيجار" data-en="Renting">إيجار</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- مشترك -->
+      <div class="step" id="sRest">
+        <div class="q">
+          <label><i>٣</i><span data-en="Property type">نوع العقار</span></label>
+          <div class="opts" data-g="type">
+            <button type="button" class="opt sm" data-v="شقة" data-en="Apartment">شقة</button>
+            <button type="button" class="opt sm" data-v="فيلا" data-en="Villa">فيلا</button>
+            <button type="button" class="opt sm" data-v="دور" data-en="Floor">دور</button>
+            <button type="button" class="opt sm" data-v="أرض" data-en="Land">أرض</button>
+            <button type="button" class="opt sm" data-v="عمارة" data-en="Building">عمارة</button>
+            <button type="button" class="opt sm" data-v="محل" data-en="Shop">محل</button>
+            <button type="button" class="opt sm" data-v="مكتب" data-en="Office">مكتب</button>
+            <button type="button" class="opt sm" data-v="مستودع" data-en="Warehouse">مستودع</button>
+            <button type="button" class="opt sm" data-v="استراحة" data-en="Rest house">استراحة</button>
+          </div>
+        </div>
+
+        <div class="q">
+          <label><i>٤</i><span data-en="District">الحي</span></label>
+          <input class="fld" id="hood" placeholder="اكتب الحي، أو اختر من الأسفل" data-ph-en="Type the district, or pick one below">
+          <div class="chips-row" data-g="hood">
+            <button type="button" class="opt sm" data-v="البلد">البلد</button>
+            <button type="button" class="opt sm" data-v="الضاحية">الضاحية</button>
+            <button type="button" class="opt sm" data-v="الدخل">الدخل</button>
+            <button type="button" class="opt sm" data-v="الحمراء">الحمراء</button>
+            <button type="button" class="opt sm" data-v="المرقاب">المرقاب</button>
+            <button type="button" class="opt sm" data-v="الدانة">الدانة</button>
+            <button type="button" class="opt sm" data-v="الجوهرة">الجوهرة</button>
+            <button type="button" class="opt sm" data-v="الضباب">الضباب</button>
+            <button type="button" class="opt sm" data-v="الخالدية">الخالدية</button>
+            <button type="button" class="opt sm" data-v="اليرموك">اليرموك</button>
+            <button type="button" class="opt sm" data-v="الواحة">الواحة</button>
+            <button type="button" class="opt sm" data-v="البحر">البحر</button>
+          </div>
+        </div>
+
+        <div class="q" id="qBudget">
+          <label><i>٥</i><span id="lblBudget" data-en="Budget (SAR)">الميزانية (ريال)</span></label>
+          <div class="two-f">
+            <input class="fld" id="bmin" type="number" inputmode="numeric" placeholder="من" data-ph-en="From">
+            <input class="fld" id="bmax" type="number" inputmode="numeric" placeholder="إلى" data-ph-en="To">
+          </div>
+        </div>
+
+        <div class="q" id="qPrice">
+          <label><i>٥</i><span data-en="Expected price (SAR)">السعر المتوقع (ريال)</span></label>
+          <input class="fld" id="price" type="number" inputmode="numeric" placeholder="اتركه فارغًا إن لم تحدده بعد" data-ph-en="Leave blank if not decided yet">
+        </div>
+
+        <div class="q" id="qRooms">
+          <label><i>٦</i><span data-en="Bedrooms">عدد الغرف</span></label>
+          <div class="opts" data-g="rooms">
+            <button type="button" class="opt sm" data-v="1">1</button>
+            <button type="button" class="opt sm" data-v="2">2</button>
+            <button type="button" class="opt sm" data-v="3">3</button>
+            <button type="button" class="opt sm" data-v="4">4</button>
+            <button type="button" class="opt sm" data-v="5+">5+</button>
+          </div>
+        </div>
+
+        <div class="q">
+          <label><span data-en="Your name">اسمك</span></label>
+          <input class="fld" id="nm" placeholder="حتى نخاطبك باسمك" data-ph-en="So we can address you properly">
+        </div>
+
+        <div class="q">
+          <label><span data-en="Anything else we should know?">شيء آخر تريد أن نعرفه؟</span></label>
+          <input class="fld" id="note" placeholder="اختياري" data-ph-en="Optional">
+        </div>
+
+        <button type="button" class="send" id="sendBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>
+          <span data-en="Send on WhatsApp">أرسل عبر واتساب</span>
+        </button>
+        <p class="warn" id="warn" data-en="Please choose the property type before sending.">اختر نوع العقار قبل الإرسال.</p>
+        <p class="priv"><span data-en="This site keeps no record of what you enter. The message goes straight to the office's WhatsApp, and you get a reply within 24 hours.">هذا الموقع لا يحتفظ بشيء مما تكتبه. الرسالة تذهب مباشرة إلى واتساب المكتب، ويصلك الرد خلال ٢٤ ساعة.</span></p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
 <!-- ══ التواصل ══ -->
 <section class="band" id="contact">
   <div class="wrap">
@@ -504,12 +681,34 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
       <div><dt data-en="Establishment">المنشأة</dt><dd data-en="Bina Al-Sharq Al-Mumayaz Real Estate Services">مؤسسة بناء الشرق المميز للخدمات العقارية</dd></div>
       <div><dt data-en="Commercial registration">السجل التجاري</dt><dd class="num">7055013459</dd></div>
       <div><dt data-en="Brokerage licence (FAL)">رخصة الوساطة (فال)</dt><dd class="pending" data-en="Published once issued">تُنشر فور صدورها</dd></div>
+      <div><dt data-en="Advertising licence">الترخيص الإعلاني</dt><dd class="pending" data-en="Published once issued">يُنشر فور صدوره</dd></div>
       <div><dt data-en="Location">الموقع</dt><dd data-en="Jubail, Eastern Province, Saudi Arabia">الجبيل، المنطقة الشرقية، المملكة العربية السعودية</dd></div>
       <div><dt data-en="Contact">التواصل</dt><dd class="num">0539230875</dd></div>
     </dl>
+    <details class="legal" id="siyasa">
+      <summary><span data-en="Privacy and terms of use">الخصوصية وشروط الاستخدام</span></summary>
+      <div class="body">
+        <h4 data-en="What this site collects">ما يجمعه هذا الموقع</h4>
+        <span data-en="Nothing. This site has no database and no server that receives forms. What you type in the request form is turned into a WhatsApp message on your own device, and you decide whether to send it. If you don't send it, it goes nowhere.">لا شيء. لا توجد قاعدة بيانات ولا خادم يستقبل النماذج. ما تكتبه في نموذج الطلب يتحوّل إلى رسالة واتساب على جهازك أنت، وأنت من يقرر إرسالها. وإن لم ترسلها، فلا تصل إلى أحد.</span>
+
+        <h4 data-en="What happens after you send">ما يحدث بعد الإرسال</h4>
+        <span data-en="Your message reaches the office on WhatsApp like any other message. It is used to answer your request and to search on your behalf, and it is not sold or passed to advertisers. You may ask us at any time to delete what you sent.">تصل رسالتك إلى المكتب عبر واتساب كأي رسالة أخرى. تُستخدم للرد على طلبك وللبحث نيابةً عنك، ولا تُباع ولا تُعطى لمعلنين. ويحق لك أن تطلب حذف ما أرسلته في أي وقت.</span>
+
+        <h4 data-en="Regulated activity">النشاط المنظَّم</h4>
+        <span data-en="Regulated real estate activity is practised in accordance with the requirements of the Real Estate General Authority. Property advertising is published only after the required advertising licence is issued, and the licence number appears on every advertisement.">تُمارَس الأنشطة العقارية المنظَّمة وفق متطلبات الهيئة العامة للعقار. ولا يُنشر أي إعلان عقاري إلا بعد صدور الترخيص الإعلاني اللازم، ويظهر رقمه على كل إعلان.</span>
+
+        <h4 data-en="Accuracy of information">دقة المعلومات</h4>
+        <span data-en="Property details are provided by their owners. We verify what we can and state plainly what we could not verify. Nothing on this page is an offer or a contract on its own.">بيانات العقارات مصدرها ملّاكها. نتحقق مما نستطيع، ونقول صراحةً ما لم نستطع التحقق منه. ولا يُعدّ ما في هذه الصفحة عرضًا ملزمًا ولا عقدًا بذاته.</span>
+
+        <h4 data-en="Contact">للتواصل بشأن الخصوصية</h4>
+        <span data-en="WhatsApp or call 0539230875.">واتساب أو اتصال على 0539230875.</span>
+      </div>
+    </details>
+
     <div class="foot-end">
       <span data-en="© 2026 Bina Al-Sharq Al-Mumayaz Real Estate Services. All rights reserved.">© ٢٠٢٦ مؤسسة بناء الشرق المميز للخدمات العقارية. جميع الحقوق محفوظة.</span>
       <span class="spacer"></span>
+      <a class="ghost" href="#siyasa" onclick="document.getElementById('siyasa').open=true" data-en="Privacy">الخصوصية</a>
       <button class="ghost" onclick="window.print()" type="button" data-en="Print this page">طباعة الصفحة</button>
     </div>
   </div>
@@ -576,11 +775,91 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
   });
 })();
 
+/* ── نموذج الاستقبال: يبني رسالة واتساب بحقول نظام المكتب نفسها ── */
+(function(){
+  var req=document.getElementById('req'); if(!req)return;
+  var pick={};                                   /* الاختيارات الحالية */
+  var $=function(id){return document.getElementById(id);};
+
+  /* تفويض الأحداث: يبقى النموذج يعمل بعد تبديل اللغة */
+  req.addEventListener('click',function(e){
+    var b=e.target.closest('.opt'); if(!b)return;
+    var g=b.parentNode.getAttribute('data-g'); if(!g)return;
+
+    if(g==='hood'){ $('hood').value=b.getAttribute('data-v'); mark(b,true); return; }
+
+    pick[g]=b.getAttribute('data-v');
+    mark(b,false);
+    if(g==='role')branch();
+    $('warn').classList.remove('show');
+  });
+
+  function mark(b,flash){
+    var sibs=b.parentNode.querySelectorAll('.opt');
+    if(flash){ b.classList.add('on'); setTimeout(function(){b.classList.remove('on');},450); return; }
+    for(var i=0;i<sibs.length;i++)sibs[i].classList.remove('on');
+    b.classList.add('on');
+  }
+
+  function branch(){
+    var owner=pick.role==='مالك';
+    $('sOwner').classList.toggle('show',owner);
+    $('sSeeker').classList.toggle('show',!owner);
+    $('sRest').classList.add('show');
+    /* المالك يقدّر سعرًا، والباحث يحدّد مدى ميزانية */
+    $('qBudget').style.display=owner?'none':'';
+    $('qPrice').style.display=owner?'':'none';
+    /* الأرض والمستودع والمحل بلا غرف */
+    rooms();
+  }
+  function rooms(){
+    var noRooms=['أرض','مستودع','محل','مكتب'].indexOf(pick.type)>-1;
+    $('qRooms').style.display=noRooms?'none':'';
+  }
+  req.addEventListener('click',function(e){
+    var b=e.target.closest('.opt');
+    if(b&&b.parentNode.getAttribute('data-g')==='type')rooms();
+  });
+
+  function money(v){
+    v=String(v||'').replace(/\D/g,'');
+    return v?Number(v).toLocaleString('en-US'):'';
+  }
+
+  $('sendBtn').addEventListener('click',function(){
+    if(!pick.role||!pick.type){ $('warn').classList.add('show'); return; }
+    var owner=pick.role==='مالك';
+    var L=[];
+    L.push('طلب جديد من الموقع');
+    L.push('');
+    if($('nm').value.trim())L.push('الاسم: '+$('nm').value.trim());
+    L.push('الصفة: '+(owner?'مالك عقار':'باحث عن عقار'));
+    L.push('الغرض: '+(owner?(pick.oPurpose||'—'):(pick.sPurpose||'—')));
+    L.push('نوع العقار: '+pick.type);
+    if($('hood').value.trim())L.push('الحي: '+$('hood').value.trim());
+
+    if(owner){
+      if($('price').value)L.push('السعر المتوقع: '+money($('price').value)+' ريال');
+    }else{
+      var a=money($('bmin').value), b=money($('bmax').value);
+      if(a||b)L.push('الميزانية: '+(a||'—')+' – '+(b||'—')+' ريال');
+    }
+    if(pick.rooms&&$('qRooms').style.display!=='none')L.push('عدد الغرف: '+pick.rooms);
+    if($('note').value.trim())L.push('ملاحظة: '+$('note').value.trim());
+    L.push('');
+    L.push('#طلب_من_الموقع');
+
+    window.open('https://wa.me/966539230875?text='+encodeURIComponent(L.join('\n')),'_blank');
+  });
+})();
+
 /* ── العربية / English ───────────────────────────────────── */
 (function(){
   var btn = document.getElementById('langBtn');
   var nodes = document.querySelectorAll('[data-en]');
   nodes.forEach(function(n){ n.setAttribute('data-ar', n.innerHTML); });
+  var phs = document.querySelectorAll('[data-ph-en]');
+  phs.forEach(function(n){ n.setAttribute('data-ph-ar', n.placeholder); });
 
   function apply(lang){
     var en = lang === 'en';
@@ -588,6 +867,9 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
     document.documentElement.dir  = en ? 'ltr' : 'rtl';
     nodes.forEach(function(n){
       n.innerHTML = en ? n.getAttribute('data-en') : n.getAttribute('data-ar');
+    });
+    phs.forEach(function(n){
+      n.placeholder = en ? n.getAttribute('data-ph-en') : n.getAttribute('data-ph-ar');
     });
     btn.textContent = en ? 'العربية' : 'English';
     document.title = en
