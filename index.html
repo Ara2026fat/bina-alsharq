@@ -589,18 +589,22 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
         </div>
 
         <div class="q">
-          <label><i>٤</i><span data-en="District">الحي</span></label>
-          <select class="fld" id="hoodSel">
-            <option value="">اختر الحي</option>
-            <optgroup label="الجبيل البلد"><option>طيبة</option><option>اليرموك</option><option>الدانة</option><option>صناعية العريفي</option><option>مخطط غرب المزارع</option><option>الحمراء</option><option>عبد اللطيف جميل</option><option>الواحة</option><option>الخالدية</option><option>الذهب</option><option>المرقاب</option><option>الجوهرة</option><option>الروضة</option><option>غرناطة</option><option>البستان</option><option>الصفاة</option><option>قرطبة</option><option>اشبيلية</option><option>العزيزية</option><option>السلام</option><option>الضباب</option><option>الطوية</option><option>التعاون</option></optgroup>
-            <optgroup label="الجبيل الصناعية"><option>الفيحاء</option><option>الفردوس</option><option>طيبة (الصناعية)</option><option>الحويلات</option><option>الأندلس</option><option>الأحساء</option><option>الخليج</option><option>المطرفية</option><option>الشاطئ</option><option>اللؤلؤ</option><option>العلا</option><option>الطائف</option><option>مكة</option><option>الحجاز</option><option>الرياض</option><option>نجد</option><option>دارين</option><option>ينبع</option><option>القدس</option><option>جلمودة</option></optgroup>
-            <option value="__other">حي آخر — أكتبه بنفسي</option>
-          </select>
-          <input class="fld" id="hood" style="display:none;margin-top:9px" placeholder="اكتب اسم الحي" data-ph-en="Type the district name">
+          <label><i>٤</i><span data-en="City">المدينة</span></label>
+          <div class="opts" data-g="city">
+            <button type="button" class="opt" data-v="الجبيل البلد" data-en="Jubail town">الجبيل البلد</button>
+            <button type="button" class="opt" data-v="الجبيل الصناعية" data-en="Jubail Industrial">الجبيل الصناعية</button>
+          </div>
+        </div>
+
+        <div class="q" id="qHood" style="display:none">
+          <label><i>٥</i><span data-en="District">الحي</span></label>
+          <div class="chips-row" data-g="hood" id="hoodChips"></div>
+          <input class="fld" id="hood" style="display:none;margin-top:10px"
+                 placeholder="اكتب اسم الحي" data-ph-en="Type the district name">
         </div>
 
         <div class="q" id="qBudget">
-          <label><i>٥</i><span id="lblBudget" data-en="Budget (SAR)">الميزانية (ريال)</span></label>
+          <label><i>٦</i><span id="lblBudget" data-en="Budget (SAR)">الميزانية (ريال)</span></label>
           <div class="two-f">
             <input class="fld" id="bmin" type="number" inputmode="numeric" placeholder="من" data-ph-en="From">
             <input class="fld" id="bmax" type="number" inputmode="numeric" placeholder="إلى" data-ph-en="To">
@@ -608,12 +612,12 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
         </div>
 
         <div class="q" id="qPrice">
-          <label><i>٥</i><span data-en="Expected price (SAR)">السعر المتوقع (ريال)</span></label>
+          <label><i>٦</i><span data-en="Expected price (SAR)">السعر المتوقع (ريال)</span></label>
           <input class="fld" id="price" type="number" inputmode="numeric" placeholder="اتركه فارغًا إن لم تحدده بعد" data-ph-en="Leave blank if not decided yet">
         </div>
 
         <div class="q" id="qRooms">
-          <label><i>٦</i><span data-en="Bedrooms">عدد الغرف</span></label>
+          <label><i>٧</i><span data-en="Bedrooms">عدد الغرف</span></label>
           <div class="opts" data-g="rooms">
             <button type="button" class="opt sm" data-v="1">1</button>
             <button type="button" class="opt sm" data-v="2">2</button>
@@ -777,6 +781,9 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
 /* ── نموذج الاستقبال: يبني رسالة واتساب بحقول نظام المكتب نفسها ── */
 (function(){
   var req=document.getElementById('req'); if(!req)return;
+
+  /* أحياء كل مدينة — تُرسم بعد اختيار المدينة، فلا يرى الزائر ٤٣ خيارًا دفعة واحدة */
+  var HOODS={"الجبيل البلد":["طيبة","اليرموك","الدانة","صناعية العريفي","مخطط غرب المزارع","الحمراء","عبد اللطيف جميل","الواحة","الخالدية","الذهب","المرقاب","الجوهرة","الروضة","غرناطة","البستان","الصفاة","قرطبة","اشبيلية","العزيزية","السلام","الضباب","الطوية","التعاون"],"الجبيل الصناعية":["الفيحاء","الفردوس","طيبة","الحويلات","الأندلس","الأحساء","الخليج","المطرفية","الشاطئ","اللؤلؤ","العلا","الطائف","مكة","الحجاز","الرياض","نجد","دارين","ينبع","القدس","جلمودة"]};
   var pick={};                                   /* الاختيارات الحالية */
   var $=function(id){return document.getElementById(id);};
 
@@ -785,11 +792,16 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     var b=e.target.closest('.opt'); if(!b)return;
     var g=b.parentNode.getAttribute('data-g'); if(!g)return;
 
-    if(g==='hood'){ $('hood').value=b.getAttribute('data-v'); mark(b,true); return; }
+    if(g==='hood'){
+      var v=b.getAttribute('data-v');
+      if(v==='__other'){ $('hood').style.display=''; $('hood').value=''; $('hood').focus(); mark(b,false); return; }
+      $('hood').style.display='none'; $('hood').value=v; mark(b,false); return;
+    }
 
     pick[g]=b.getAttribute('data-v');
     mark(b,false);
     if(g==='role')branch();
+    if(g==='city')drawHoods(b.getAttribute('data-v'));
     $('warn').classList.remove('show');
   });
 
@@ -798,6 +810,17 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     if(flash){ b.classList.add('on'); setTimeout(function(){b.classList.remove('on');},450); return; }
     for(var i=0;i<sibs.length;i++)sibs[i].classList.remove('on');
     b.classList.add('on');
+  }
+
+  /* رسم أحياء المدينة المختارة، وإتاحة الكتابة الحرة لمن لا يجد حيّه */
+  function drawHoods(city){
+    var list=HOODS[city]||[], en=document.documentElement.lang==='en';
+    $('hoodChips').innerHTML = list.map(function(h){
+      return '<button type="button" class="opt sm" data-v="'+h+'">'+h+'</button>';
+    }).join('') + '<button type="button" class="opt sm" data-v="__other">'+
+      (en?'Another district':'حي آخر')+'</button>';
+    $('qHood').style.display='';
+    $('hood').style.display='none'; $('hood').value='';
   }
 
   function branch(){
@@ -842,6 +865,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     L.push('الصفة: '+(owner?'مالك عقار':'باحث عن عقار'));
     L.push('الغرض: '+(owner?(pick.oPurpose||'—'):(pick.sPurpose||'—')));
     L.push('نوع العقار: '+pick.type);
+    if(pick.city)L.push('المدينة: '+pick.city);
     if($('hood').value.trim())L.push('الحي: '+$('hood').value.trim());
 
     if(owner){
