@@ -335,6 +335,8 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
 .send:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
 .send svg{width:21px;height:21px}
 .priv{font-size:13px;color:rgba(8,17,15,.52);margin-top:13px;line-height:1.75;text-align:center}
+.hood-wait{font-size:14px;color:rgba(8,17,15,.42);padding:12px 15px;
+  border:1px dashed rgba(8,17,15,.18);border-radius:11px;background:rgba(8,17,15,.02)}
 .warn{font-size:13.5px;color:#A8422A;margin-top:11px;font-weight:600;display:none}
 .warn.show{display:block}
 @media(max-width:520px){.two-f{grid-template-columns:1fr}}
@@ -596,9 +598,10 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
           </div>
         </div>
 
-        <div class="q" id="qHood" style="display:none">
+        <div class="q" id="qHood">
           <label><i>٥</i><span data-en="District">الحي</span></label>
           <div class="chips-row" data-g="hood" id="hoodChips"></div>
+          <p class="hood-wait" id="hoodHint"><span data-en="Choose the city above and its districts will appear here.">اختر المدينة في الأعلى لتظهر أحياؤها هنا.</span></p>
           <input class="fld" id="hood" style="display:none;margin-top:10px"
                  placeholder="اكتب اسم الحي" data-ph-en="Type the district name">
         </div>
@@ -616,8 +619,13 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
           <input class="fld" id="price" type="number" inputmode="numeric" placeholder="اتركه فارغًا إن لم تحدده بعد" data-ph-en="Leave blank if not decided yet">
         </div>
 
+        <div class="q" id="qPay">
+          <label><i>٧</i><span id="lblPay" data-en="Payment">طريقة السداد</span></label>
+          <div class="opts" data-g="pay" id="payOpts"></div>
+        </div>
+
         <div class="q" id="qRooms">
-          <label><i>٧</i><span data-en="Bedrooms">عدد الغرف</span></label>
+          <label><i>٨</i><span data-en="Bedrooms">عدد الغرف</span></label>
           <div class="opts" data-g="rooms">
             <button type="button" class="opt sm" data-v="1">1</button>
             <button type="button" class="opt sm" data-v="2">2</button>
@@ -801,6 +809,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     pick[g]=b.getAttribute('data-v');
     mark(b,false);
     if(g==='role')branch();
+    if(g==='oPurpose'||g==='sPurpose')drawPay();
     if(g==='city')drawHoods(b.getAttribute('data-v'));
     $('warn').classList.remove('show');
   });
@@ -819,8 +828,27 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       return '<button type="button" class="opt sm" data-v="'+h+'">'+h+'</button>';
     }).join('') + '<button type="button" class="opt sm" data-v="__other">'+
       (en?'Another district':'حي آخر')+'</button>';
-    $('qHood').style.display='';
+    $('hoodHint').style.display='none';
     $('hood').style.display='none'; $('hood').value='';
+  }
+
+  /* السداد بلغة الإيجار غيره بلغة البيع — فيتبدّل السؤال ولا يُجمعان في قائمة واحدة */
+  var PAY={rent:['شهري','ربع سنوي','نصف سنوي','سنوي'],
+           sale:['دفعة واحدة','دفعتين','أكثر من دفعتين','تمويل عقاري']};
+  var PAY_EN={'شهري':'Monthly','ربع سنوي':'Quarterly','نصف سنوي':'Semi-annual','سنوي':'Annual',
+    'دفعة واحدة':'One payment','دفعتين':'Two payments','أكثر من دفعتين':'More than two','تمويل عقاري':'Mortgage'};
+  function drawPay(){
+    var g=pick.role==='مالك'?pick.oPurpose:pick.sPurpose;
+    if(!g||g==='إدارة أملاك'){ $('qPay').style.display='none'; pick.pay=null; return; }
+    var sale=/شراء|بيع/.test(g), list=PAY[sale?'sale':'rent'];
+    var en=document.documentElement.lang==='en';
+    $('lblPay').textContent = sale?(en?'How will it be paid?':'طريقة الشراء')
+                                  :(en?'Payment schedule':'طريقة السداد');
+    if(list.indexOf(pick.pay)<0)pick.pay=null;
+    $('payOpts').innerHTML=list.map(function(v){
+      return '<button type="button" class="opt sm'+(pick.pay===v?' on':'')+'" data-v="'+v+'">'+
+        (en?PAY_EN[v]:v)+'</button>';}).join('');
+    $('qPay').style.display='';
   }
 
   function branch(){
@@ -832,7 +860,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     $('qBudget').style.display=owner?'none':'';
     $('qPrice').style.display=owner?'':'none';
     /* الأرض والمستودع والمحل بلا غرف */
-    rooms();
+    rooms(); drawPay();
   }
   function rooms(){
     var noRooms=['أرض','مستودع','محل','مكتب'].indexOf(pick.type)>-1;
@@ -874,12 +902,18 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       var a=money($('bmin').value), b=money($('bmax').value);
       if(a||b)L.push('الميزانية: '+(a||'—')+' – '+(b||'—')+' ريال');
     }
+    if(pick.pay&&$('qPay').style.display!=='none')L.push('السداد: '+pick.pay);
     if(pick.rooms&&$('qRooms').style.display!=='none')L.push('عدد الغرف: '+pick.rooms);
     if($('note').value.trim())L.push('ملاحظة: '+$('note').value.trim());
     L.push('');
     L.push('#طلب_من_الموقع');
 
-    window.open('https://wa.me/966539230875?text='+encodeURIComponent(L.join('\n')),'_blank');
+    var url='https://wa.me/966539230875?text='+encodeURIComponent(L.join('\n'));
+    /* window.open يُحجب على بعض متصفحات الجوال — الرابط الحقيقي لا يُحجب */
+    var a=document.createElement('a');
+    a.href=url; a.target='_blank'; a.rel='noopener';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ if(!document.hidden) window.location.href=url; },500);
   });
 })();
 
