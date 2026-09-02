@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مؤسسة بناء الشرق المميز للخدمات العقارية — الجبيل</title>
-<meta name="description" content="مؤسسة سعودية للخدمات العقارية في الجبيل: وساطة بيع وشراء وتأجير، تسويق عقاري، إدارة وتشغيل أملاك، واستشارات. سجل تجاري 7055013459.">
+<meta name="description" content="مؤسسة سعودية مرخَّصة للخدمات العقارية في الجبيل: وساطة بيع وشراء وتأجير، تسويق عقاري، إدارة وتشغيل أملاك، واستشارات. رخصة فال 1200050709 · سجل تجاري 7055013459.">
 <meta name="theme-color" content="#08110F">
 <meta property="og:type" content="website">
 <meta property="og:title" content="مؤسسة بناء الشرق المميز للخدمات العقارية">
@@ -88,7 +88,12 @@ a{color:inherit;text-decoration:none}
 }
 .ask:hover{background:rgba(201,162,39,.12);transform:translateY(-1px)}
 .ask svg{width:15px;height:15px;flex:0 0 auto}
-@media(max-width:520px){.ask span{display:none}.ask{padding:8px 11px}}
+/* أربعة عناصر في شريط واحد: النصوص تختفي مبكرًا لئلا يتمدد الصفّ */
+@media(max-width:700px){.ask span{display:none}.ask{padding:8px 10px}}
+@media(max-width:400px){.wa-sm span{display:none}.wa-sm{padding:8px 12px}}
+.ask.doc{border-color:rgba(201,162,39,.32)}
+#ejar{scroll-margin-top:74px}
+#ejar:target h2{animation:cue 1.6s ease-out;border-radius:12px}
 @media(max-width:640px){.mark span{display:none}.wa-sm{padding:8px 13px}}
 
 /* ── البطل ─────────────────────────────────────────────────── */
@@ -161,6 +166,7 @@ html[dir=ltr] .credential:after{background:linear-gradient(-135deg,rgba(201,162,
 .cred-row dt{font-size:12.5px;color:rgba(246,244,239,.55);min-width:104px;font-weight:400}
 .cred-row dd{font-size:16px;font-weight:500;flex:1}
 .cred-row dd.cr{font-size:23px;font-weight:600;letter-spacing:.05em;color:var(--gold)}
+.cred-row dd.fal{font-size:19px;font-weight:600;letter-spacing:.04em;color:var(--gold)}
 .copy{
   border:1px solid rgba(201,162,39,.4);background:none;color:var(--gold);
   border-radius:8px;padding:4px 10px;font-size:11.5px;font-family:var(--body);cursor:pointer;
@@ -301,6 +307,98 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
   .credential,.svc,.cta-wa,.cta-tel,.pair .arrow{transition:none}
 }
 
+/* ── العقارات المعروضة ────────────────────────────────────────
+   لا تظهر إن لم يوجد ما يُنشر. صفحة بعروض صفرية تقول للزائر
+   إن المكتب فارغ — وهذا أسوأ من ألّا يكون فيها قسم أصلًا. */
+#stock{display:none}
+#stock.on{display:block}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 4px}
+.fchip{
+  border:1px solid var(--line);background:none;color:var(--paper);
+  border-radius:99px;padding:8px 14px;font:inherit;font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .2s;
+}
+.fchip:hover{border-color:rgba(201,162,39,.5)}
+.fchip.on{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+.fcount{font-size:13.5px;color:var(--mute);margin:14px 0 6px}
+.cards{display:grid;gap:13px;margin-top:8px}
+@media(min-width:760px){.cards{grid-template-columns:1fr 1fr}}
+.card{
+  border:1px solid var(--line);border-radius:17px;overflow:hidden;
+  background:rgba(232,226,211,.035);text-align:start;width:100%;color:inherit;font:inherit;
+  cursor:pointer;transition:border-color .3s,transform .3s,background .3s;
+}
+.card:hover{border-color:rgba(201,162,39,.45);background:rgba(232,226,211,.06);transform:translateY(-2px)}
+.card-i{
+  height:150px;background:var(--jade);background-size:cover;background-position:center;
+  display:grid;place-items:center;font-size:40px;position:relative;
+}
+.card-b{padding:15px 16px 16px}
+.card-t{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.4}
+.card-s{font-size:13.5px;color:var(--mute);margin-top:3px}
+.card-p{font-size:21px;font-weight:700;color:var(--gold);margin-top:9px}
+.card-p small{font-size:12px;font-weight:400;color:var(--mute);margin-inline-start:5px}
+.card-m{display:flex;gap:13px;flex-wrap:wrap;margin-top:9px;font-size:12.5px;color:var(--mute)}
+.card-l{
+  margin-top:11px;padding-top:9px;border-top:1px solid var(--line);
+  font-size:11.5px;color:rgba(246,244,239,.45);line-height:1.7;
+}
+.stock-empty{
+  border:1px dashed var(--line);border-radius:15px;padding:22px 18px;
+  text-align:center;color:var(--mute);font-size:14px;line-height:1.85;
+}
+.det{position:fixed;inset:0;z-index:90;display:none;background:rgba(8,17,15,.72)}
+.det.on{display:block}
+.det-p{
+  position:absolute;inset-inline:0;bottom:0;max-height:92vh;overflow-y:auto;
+  background:var(--ink);border-top:1px solid rgba(201,162,39,.35);
+  border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));
+}
+.det-x{position:absolute;top:14px;inset-inline-end:16px;font-size:22px;color:var(--mute);
+  background:none;border:0;cursor:pointer;line-height:1}
+
+/* ── توثيق العقود ─────────────────────────────────────────────
+   خدمة منفصلة عن الوساطة: لا بحث ولا مطابقة، بل إجراء نظامي له
+   متطلبات ثابتة. تُعرض المتطلبات قبل البدء لا بعده — فمن يبدأ
+   ثم يكتشف نقص ورقة يتوقف ولا يعود. */
+.ct-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.ct{
+  border:1.5px solid var(--line);border-radius:18px;padding:24px 16px;
+  background:rgba(232,226,211,.035);text-align:center;cursor:pointer;
+  font:inherit;color:inherit;transition:all .28s;
+}
+.ct:hover{border-color:rgba(201,162,39,.5)}
+.ct.on{border-color:var(--gold);background:rgba(201,162,39,.11)}
+.ct-ic{
+  width:56px;height:56px;margin:0 auto 13px;border-radius:17px;display:grid;place-items:center;
+  background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.3);color:var(--gold);
+  transition:all .28s;
+}
+.ct.on .ct-ic{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.ct-ic svg{width:26px;height:26px}
+.ct-t{font-family:var(--display);font-weight:700;font-size:19px}
+.ct-s{font-size:13px;color:var(--mute);margin-top:4px;line-height:1.6}
+
+.needs{display:none;margin-top:22px}
+.needs.on{display:block;animation:slideIn .45s cubic-bezier(.2,.9,.25,1)}
+.needs-h{
+  font-family:var(--display);font-weight:700;font-size:17px;
+  display:flex;align-items:center;gap:9px;margin-bottom:4px;
+}
+.needs-h b{color:var(--gold)}
+.needs-s{font-size:14px;color:var(--mute);margin-bottom:15px}
+.need{
+  display:flex;align-items:center;gap:13px;padding:14px 15px;
+  border:1px solid var(--line);border-radius:13px;margin-bottom:9px;
+  background:rgba(232,226,211,.03);
+}
+.need .k{
+  width:34px;height:34px;flex:0 0 auto;border-radius:10px;display:grid;place-items:center;
+  background:rgba(201,162,39,.11);border:1px solid rgba(201,162,39,.28);color:var(--gold);
+}
+.need .k svg{width:17px;height:17px}
+.need .n{font-size:15px;font-weight:500;line-height:1.5}
+
 /* ── نموذج الاستقبال: بالضغط لا بالكتابة ─────────────────────── */
 .req{margin-top:clamp(28px,4.5vw,42px);border-radius:20px;transition:box-shadow .6s}
 #request{scroll-margin-top:74px}
@@ -319,6 +417,15 @@ footer{border-top:1px solid var(--line);padding:44px 0 34px;font-size:14px}
 .opt:hover{border-color:var(--jade)}
 .opt.on{background:var(--jade);border-color:var(--jade);color:#fff;font-weight:600}
 .opt.sm{padding:8px 13px;font-size:13.5px;font-weight:400;border-radius:9px}
+/* السؤال الأول ثلاثة خيارات متكافئة في المعنى، فتكون متكافئة في الشكل.
+   عرض متساوٍ وارتفاع موحّد — لا يتمدد خيار لأن نصّه أطول. */
+.opts[data-g="role"]{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opts[data-g="role"] .opt{
+  width:100%;min-height:64px;padding:10px 8px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  white-space:normal;line-height:1.4;font-size:14.5px;
+}
+@media(max-width:380px){.opts[data-g="role"] .opt{font-size:13px;min-height:60px}}
 .fld{
   width:100%;border:1px solid rgba(8,17,15,.16);background:#fff;color:var(--ink);
   border-radius:11px;padding:13px 15px;font-size:16px;font-family:inherit;font-weight:500;
@@ -412,6 +519,10 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6a2 2 0 012 2v14a2 2 0 01-2 2H9a2 2 0 01-2-2V6a2 2 0 012-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg>
       <span data-en="Request">اطلب</span>
     </a>
+    <a class="ask doc" href="#request" aria-label="توثيق عقد">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H7a2 2 0 00-2 2v16a2 2 0 002 2h6"/><path d="M14 2v5h5M9 8h2M9 12h4"/><circle cx="17.5" cy="17.5" r="4"/><path d="M15.8 17.6l1.2 1.2 2.2-2.4"/></svg>
+      <span data-en="Document your lease">وثّق عقدك</span>
+    </a>
     <a class="wa-sm" href="https://wa.me/966539230875" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>
       <span data-en="WhatsApp">واتساب</span>
@@ -445,12 +556,16 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
           <button class="copy" id="copyBtn" type="button" data-en="Copy">نسخ</button>
         </div>
         <div class="cred-row">
-          <dt data-en="Legal form">الشكل النظامي</dt>
-          <dd data-en="Sole establishment">مؤسسة فردية</dd>
+          <dt data-en="FAL licence">رخصة فال</dt>
+          <dd class="fal num">1200050709</dd>
+        </div>
+        <div class="cred-row">
+          <dt data-en="Valid until">سارية حتى</dt>
+          <dd class="num">27 / 08 / 2027</dd>
         </div>
         <div class="cred-row">
           <dt data-en="Activity">النشاط</dt>
-          <dd data-en="Real estate services and brokerage">الخدمات والوساطة العقارية</dd>
+          <dd data-en="Real estate brokerage and marketing">الوساطة والتسويق العقاري</dd>
         </div>
         <div class="cred-row">
           <dt data-en="City">المدينة</dt>
@@ -461,10 +576,29 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
           <dd class="num">0539230875</dd>
         </div>
       </dl>
-      <p class="cred-note" data-en="Regulated real estate activity is practised in accordance with the requirements of the Real Estate General Authority. Licence numbers are published here once issued.">تُمارَس الأنشطة العقارية المنظَّمة وفق متطلبات الهيئة العامة للعقار، وتُنشر أرقام التراخيص في هذه الصفحة فور صدورها.</p>
+      <p class="cred-note" data-en="Licensed by the Real Estate General Authority for brokerage and marketing. Every property advertisement carries its own advertising licence number.">مرخَّصة من الهيئة العامة للعقار لممارسة نشاط الوساطة والتسويق العقاري. ويحمل كل إعلان عقاري رقم ترخيصه الإعلاني الخاص به.</p>
     </div>
   </div>
 </section>
+
+<!-- ══ العقارات المعروضة ══ -->
+<section class="band" id="stock">
+  <div class="wrap">
+    <div class="eyebrow"><span data-en="Available now">المعروض الآن</span></div>
+    <h2><span data-en="Properties we currently represent">عقارات نمثّلها اليوم</span></h2>
+    <p class="band-intro"><span data-en="Every listing below carries its own advertising licence number. What is not here, we search for on request.">كل عرض أدناه يحمل رقم ترخيصه الإعلاني. وما ليس هنا نبحث عنه لكم عند الطلب.</span></p>
+
+    <div class="filters" id="fpurpose"></div>
+    <div class="filters" id="fcity"></div>
+    <div class="filters" id="ftype"></div>
+    <div class="fcount" id="fcount"></div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<div class="det" id="det" onclick="if(event.target.id==='det')closeDet()">
+  <div class="det-p" id="detp"></div>
+</div>
 
 <!-- ══ نموذج الاستقبال ══ -->
 <section class="band paper" id="request">
@@ -476,10 +610,11 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     <div class="req rise d3" id="req">
 
       <div class="q">
-        <label><i>١</i><span data-en="Which are you?">أنت؟</span></label>
+        <label><i>١</i><span data-en="Who are you?">من أنت؟</span></label>
         <div class="opts" data-g="role">
           <button type="button" class="opt" data-v="مالك" data-en="I have a property">عندي عقار</button>
           <button type="button" class="opt" data-v="باحث" data-en="I'm looking for a property">أبحث عن عقار</button>
+          <button type="button" class="opt ct3" data-v="توثيق" data-en="Document your lease with Bina">وثّق عقدك مع بناء</button>
         </div>
       </div>
 
@@ -506,6 +641,35 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
         </div>
       </div>
 
+      <!-- فرع التوثيق -->
+      <div class="step" id="sDoc">
+        <div class="q">
+          <label><i>٢</i><span data-en="Contract type">نوع العقد</span></label>
+          <div class="opts" data-g="ctype">
+            <button type="button" class="opt" data-v="سكني" data-en="Residential">سكني</button>
+            <button type="button" class="opt" data-v="تجاري" data-en="Commercial">تجاري</button>
+          </div>
+        </div>
+        <div class="needs on" style="margin-top:4px">
+          <div class="needs-h"><b>✓</b> <span data-en="Before you start">قبل البدء</span></div>
+          <div class="needs-s"><span data-en="Have these ready so the request goes through in one sitting.">جهّز هذه المعلومات ليتم الطلب في جلسة واحدة.</span></div>
+          <div class="need"><span class="k">١</span><span class="n" data-en="ID of the landlord and the tenant">هوية المؤجّر والمستأجر</span></div>
+          <div class="need"><span class="k">٢</span><span class="n" data-en="Both parties’ mobile numbers registered in Absher">جوّال الطرفين المسجَّل في أبشر</span></div>
+          <div class="need"><span class="k">٣</span><span class="n" data-en="Title deed number and its date">رقم الصك وتاريخه</span></div>
+          <div class="need"><span class="k">٤</span><span class="n" data-en="The landlord’s IBAN">رقم الآيبان للمؤجّر</span></div>
+          <div class="need"><span class="k">٥</span><span class="n" data-en="Property details">بيانات العقار</span></div>
+        </div>
+        <div class="q" style="margin-top:16px">
+          <label><span data-en="Your name">اسمك</span></label>
+          <input class="fld" id="dnm" placeholder="حتى نخاطبك باسمك" data-ph-en="So we can address you properly">
+        </div>
+        <button type="button" class="send" id="docBtn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>
+          <span data-en="Next">التالي</span>
+        </button>
+        <p class="priv"><span data-en="We reply with the fee and the steps before anything begins.">نردّ عليكم بالرسوم والخطوات قبل أن يبدأ أي إجراء.</span></p>
+      </div>
+
       <!-- مشترك -->
       <div class="step" id="sRest">
         <div class="q">
@@ -529,6 +693,11 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
             <button type="button" class="opt" data-v="الجبيل البلد" data-en="Jubail town">الجبيل البلد</button>
             <button type="button" class="opt" data-v="الجبيل الصناعية" data-en="Jubail Industrial">الجبيل الصناعية</button>
           </div>
+        </div>
+
+        <div class="q" id="qDesc">
+          <label><i>٤</i><span data-en="Unit description">وصف الوحدة</span></label>
+          <div class="opts" data-g="desc" id="descOpts"></div>
         </div>
 
         <div class="q" id="qHood">
@@ -708,7 +877,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     <dl class="foot-grid">
       <div><dt data-en="Establishment">المنشأة</dt><dd data-en="Bina Al-Sharq Al-Mumayaz Real Estate Services">مؤسسة بناء الشرق المميز للخدمات العقارية</dd></div>
       <div><dt data-en="Commercial registration">السجل التجاري</dt><dd class="num">7055013459</dd></div>
-      <div><dt data-en="Brokerage licence (FAL)">رخصة الوساطة (فال)</dt><dd class="pending" data-en="Published once issued">تُنشر فور صدورها</dd></div>
+      <div><dt data-en="Brokerage licence (FAL)">رخصة الوساطة (فال)</dt><dd class="num">1200050709</dd></div>
       <div><dt data-en="Advertising licence">الترخيص الإعلاني</dt><dd class="pending" data-en="Published once issued">يُنشر فور صدوره</dd></div>
       <div><dt data-en="Location">الموقع</dt><dd data-en="Jubail, Eastern Province, Saudi Arabia">الجبيل، المنطقة الشرقية، المملكة العربية السعودية</dd></div>
       <div><dt data-en="Contact">التواصل</dt><dd class="num">0539230875</dd></div>
@@ -723,7 +892,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
         <span data-en="Your message reaches the office on WhatsApp like any other message. It is used to answer your request and to search on your behalf, and it is not sold or passed to advertisers. You may ask us at any time to delete what you sent.">تصل رسالتك إلى المكتب عبر واتساب كأي رسالة أخرى. تُستخدم للرد على طلبك وللبحث نيابةً عنك، ولا تُباع ولا تُعطى لمعلنين. ويحق لك أن تطلب حذف ما أرسلته في أي وقت.</span>
 
         <h4 data-en="Regulated activity">النشاط المنظَّم</h4>
-        <span data-en="Regulated real estate activity is practised in accordance with the requirements of the Real Estate General Authority. Property advertising is published only after the required advertising licence is issued, and the licence number appears on every advertisement.">تُمارَس الأنشطة العقارية المنظَّمة وفق متطلبات الهيئة العامة للعقار. ولا يُنشر أي إعلان عقاري إلا بعد صدور الترخيص الإعلاني اللازم، ويظهر رقمه على كل إعلان.</span>
+        <span data-en="Licensed by the Real Estate General Authority under FAL licence 1200050709, valid to 27/08/2027, for brokerage and marketing. Property advertising is published only after its own advertising licence is issued, and that number appears on the advertisement itself.">مرخَّصة من الهيئة العامة للعقار برخصة فال رقم 1200050709، سارية حتى 27/08/2027، لممارسة نشاط الوساطة والتسويق العقاري. ولا يُنشر أي إعلان عقاري إلا بعد صدور ترخيصه الإعلاني، ويظهر رقمه على الإعلان نفسه.</span>
 
         <h4 data-en="Accuracy of information">دقة المعلومات</h4>
         <span data-en="Property details are provided by their owners. We verify what we can and state plainly what we could not verify. Nothing on this page is an offer or a contract on its own.">بيانات العقارات مصدرها ملّاكها. نتحقق مما نستطيع، ونقول صراحةً ما لم نستطع التحقق منه. ولا يُعدّ ما في هذه الصفحة عرضًا ملزمًا ولا عقدًا بذاته.</span>
@@ -756,7 +925,14 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
   "telephone":"+966539230875",
   "areaServed":{"@type":"City","name":"الجبيل"},
   "address":{"@type":"PostalAddress","addressLocality":"الجبيل","addressRegion":"المنطقة الشرقية","addressCountry":"SA"},
-  "identifier":{"@type":"PropertyValue","name":"السجل التجاري","value":"7055013459"},
+  "identifier":[
+    {"@type":"PropertyValue","name":"السجل التجاري","value":"7055013459"},
+    {"@type":"PropertyValue","name":"رخصة فال","value":"1200050709"}
+  ],
+  "hasCredential":{"@type":"EducationalOccupationalCredential",
+    "credentialCategory":"رخصة فال للوساطة والتسويق العقاري",
+    "identifier":"1200050709","validThrough":"2027-08-27",
+    "recognizedBy":{"@type":"GovernmentOrganization","name":"الهيئة العامة للعقار"}},
   "knowsLanguage":["ar","en"]
 }
 </script>
@@ -890,7 +1066,41 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
   }
   window.renumberForm=renumber;
 
+  /* «شقة» وحدها لا تُقنع ولا تُقصي: مدخل خاص غير دور ثالث */
+  var UDESC={
+    'شقة':['مدخل خاص','دور أرضي','دور أول','دور ثانٍ فأعلى','مع مصعد','مفروشة'],
+    'دور':['مدخل خاص','أرضي','علوي','مع سطح'],
+    'فيلا':['درج داخلي','درج صالة','مع مسبح','مع ملحق'],
+    'عمارة':['مؤجّرة بالكامل','شقق متفرقة'],
+    'محل':['على شارع تجاري','زاوية','داخل مجمع'],
+    'مكتب':['في برج','مدخل مستقل','مفروش'],
+    'مستودع':['مع ساحة','باب شاحنات','مبرّد'],
+    'استراحة':['مع مسبح','مع ملعب','مفروشة'],
+    'أرض':['على شارعين','زاوية']
+  };
+  function drawDesc(){
+    var el2=$('qDesc'); if(!el2)return;
+    var list=UDESC[pick.type]||[];
+    if(!list.length){ el2.style.display='none'; pick.desc=null; renumber(); return; }
+    if(list.indexOf(pick.desc)<0)pick.desc=null;
+    $('descOpts').innerHTML=list.map(function(v){
+      return '<button type="button" class="opt sm'+(pick.desc===v?' on':'')+'" data-v="'+v+'">'+v+'</button>';}).join('');
+    el2.style.display='';
+    renumber();
+  }
+
   function branch(){
+    var doc=pick.role==='توثيق';
+    /* التوثيق إجراء نظامي لا بحث: يُخفي أسئلة العقار كلها.
+       والحارس هنا لأن عنصرًا مفقودًا أوقف النموذج كله مرة من قبل. */
+    var sd=$('sDoc'); if(sd)sd.classList.toggle('show',doc);
+    if(doc){
+      $('sOwner').classList.remove('show');
+      $('sSeeker').classList.remove('show');
+      $('sRest').classList.remove('show');
+      renumber();
+      return;
+    }
     var owner=pick.role==='مالك';
     $('sOwner').classList.toggle('show',owner);
     $('sSeeker').classList.toggle('show',!owner);
@@ -899,7 +1109,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
     $('qBudget').style.display=owner?'none':'';
     $('qPrice').style.display=owner?'':'none';
     /* الأرض والمستودع والمحل بلا غرف */
-    rooms(); drawPay(); renumber();
+    rooms(); drawPay(); drawDesc(); renumber();
   }
   function rooms(){
     var noRooms=['أرض','مستودع','محل','مكتب'].indexOf(pick.type)>-1;
@@ -908,13 +1118,30 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
   }
   req.addEventListener('click',function(e){
     var b=e.target.closest('.opt');
-    if(b&&b.parentNode.getAttribute('data-g')==='type')rooms();
+    if(b&&b.parentNode.getAttribute('data-g')==='type'){rooms();drawDesc();}
   });
 
   function money(v){
     v=String(v||'').replace(/\D/g,'');
     return v?Number(v).toLocaleString('en-US'):'';
   }
+
+  on('docBtn','click',function(){
+    if(!pick.ctype){ $('warn').classList.add('show'); return; }
+    var nm=($('dnm')||{}).value||'';
+    var D=['طلب توثيق عقد إيجار',''];
+    if(nm.trim())D.push('الاسم: '+nm.trim());
+    D.push('نوع العقد: '+pick.ctype);
+    D.push('');
+    D.push('البيانات المطلوبة جاهزة لديّ.');
+    D.push('');
+    D.push('#توثيق_عقد');
+    var u='https://wa.me/966539230875?text='+encodeURIComponent(D.join('\n'));
+    var el2=document.createElement('a');
+    el2.href=u; el2.target='_blank'; el2.rel='noopener';
+    document.body.appendChild(el2); el2.click(); document.body.removeChild(el2);
+    setTimeout(function(){ if(!document.hidden) window.location.href=u; },500);
+  });
 
   on('sendBtn','click',function(){
     if(!pick.role||!pick.type){ $('warn').classList.add('show'); return; }
@@ -935,6 +1162,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       var a=money($('bmin').value), b=money($('bmax').value);
       if(a||b)L.push('الميزانية: '+(a||'—')+' – '+(b||'—')+' ريال');
     }
+    if(pick.desc&&$('qDesc').style.display!=='none')L.push('وصف الوحدة: '+pick.desc);
     if(pick.pay&&$('qPay').style.display!=='none')L.push('السداد: '+pick.pay);
     if(pick.rooms&&$('qRooms').style.display!=='none')L.push('عدد الغرف: '+pick.rooms);
     if($('note').value.trim())L.push('ملاحظة: '+$('note').value.trim());
@@ -943,6 +1171,159 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
 
     var url='https://wa.me/966539230875?text='+encodeURIComponent(L.join('\n'));
     /* window.open يُحجب على بعض متصفحات الجوال — الرابط الحقيقي لا يُحجب */
+    var a=document.createElement('a');
+    a.href=url; a.target='_blank'; a.rel='noopener';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ if(!document.hidden) window.location.href=url; },500);
+  });
+})();
+
+/* ── المعروض ──────────────────────────────────────────────────
+   يُقرأ من listings.json الذي يصدّره النظام. لا خادم بيننا،
+   فالنشر فعل صريح — والإعلان مسؤولية نظامية لا تقع بلا قرار. */
+var STOCK=null, FIL={purpose:'',city:'',type:''};
+function money(v){return Number(v||0).toLocaleString('en-US');}
+function isEn(){return document.documentElement.lang==='en';}
+var TR={'إيجار':'For rent','بيع':'For sale','شقة':'Apartment','فيلا':'Villa','دور':'Floor',
+  'أرض':'Land','عمارة':'Building','محل':'Shop','محل تجاري':'Shop','مكتب':'Office',
+  'مستودع':'Warehouse','استراحة':'Rest house','الجبيل البلد':'Jubail town',
+  'الجبيل الصناعية':'Jubail Industrial'};
+function tr(x){return isEn()&&TR[x]?TR[x]:x;}
+
+function loadStock(){
+  fetch('listings.json',{cache:'no-store'})
+    .then(function(r){return r.ok?r.json():null;})
+    .then(function(d){
+      if(!d||!d.listings||!d.listings.length)return;   /* لا قسم بلا معروض */
+      STOCK=d;
+      document.getElementById('stock').classList.add('on');
+      drawFilters(); drawCards();
+    })
+    .catch(function(){});                              /* الملف غير مرفوع بعد — ولا بأس */
+}
+function uniq(k){
+  var out=[]; STOCK.listings.forEach(function(x){
+    if(x[k]&&out.indexOf(x[k])<0)out.push(x[k]);});
+  return out;
+}
+function drawFilters(){
+  [['purpose','fpurpose'],['city','fcity'],['type','ftype']].forEach(function(p){
+    var vals=uniq(p[0]);
+    var el=document.getElementById(p[1]);
+    if(vals.length<2){el.innerHTML='';return;}         /* مرشِّح بخيار واحد ضجيج */
+    el.innerHTML='<button type="button" class="fchip'+(FIL[p[0]]?'':' on')+
+      '" data-k="'+p[0]+'" data-v="">'+(isEn()?'All':'الكل')+'</button>'+
+      vals.map(function(v){
+        return '<button type="button" class="fchip'+(FIL[p[0]]===v?' on':'')+
+        '" data-k="'+p[0]+'" data-v="'+v+'">'+tr(v)+'</button>';}).join('');
+  });
+}
+function stockList(){
+  return STOCK.listings.filter(function(x){
+    return (!FIL.purpose||x.purpose===FIL.purpose)
+        && (!FIL.city||x.city===FIL.city)
+        && (!FIL.type||x.type===FIL.type);
+  });
+}
+function drawCards(){
+  var list=stockList(), en=isEn();
+  document.getElementById('fcount').textContent = en
+    ? list.length+' of '+STOCK.listings.length+' listings'
+    : (list.length===STOCK.listings.length
+        ? STOCK.listings.length+' عرض'
+        : list.length+' من '+STOCK.listings.length+' عرضًا');
+  document.getElementById('cards').innerHTML = list.length
+    ? list.map(function(x,i){
+        return '<button type="button" class="card" data-i="'+STOCK.listings.indexOf(x)+'">'+
+        '<div class="card-i"'+(x.photo?' style="background-image:url('+x.photo+')"':'')+'>'+
+          (x.photo?'':'🏠')+'</div>'+
+        '<div class="card-b"><div class="card-t">'+tr(x.type)+(x.desc?' '+x.desc:'')+' '+tr(x.purpose)+'</div>'+
+        '<div class="card-s">'+x.hood+(x.city?'، '+x.city:'')+'</div>'+
+        '<div class="card-p">'+money(x.price)+
+          '<small>'+(en?'SAR':'ريال')+(x.purpose==='إيجار'?(en?' / year':' سنويًا'):'')+'</small></div>'+
+        '<div class="card-m">'+
+          (x.beds?'<span>'+x.beds+(en?' bedrooms':' غرف')+'</span>':'')+
+          (x.baths?'<span>'+x.baths+(en?' baths':' دورات مياه')+'</span>':'')+
+          (x.area?'<span>'+money(x.area)+' م²</span>':'')+'</div>'+
+        '<div class="card-l">'+(en?'Advertising licence':'ترخيص إعلاني')+' '+x.ad+
+          ' · '+(en?'ref':'المرجع')+' '+x.ref+'</div>'+
+        '</div></button>';}).join('')
+    : '<div class="stock-empty">'+(en
+        ?'Nothing matches this filter — but tell us what you need and we will search for it.'
+        :'لا شيء يطابق هذا التصفية — أخبرنا بما تريدون ونبحث عنه لكم.')+'</div>';
+}
+function openDet(i){
+  var x=STOCK.listings[i],en=isEn();
+  var msg=['استفسار عن عقار','','المرجع: '+x.ref,
+    x.type+' لل'+(x.purpose==='بيع'?'بيع':'إيجار')+' — '+x.hood+(x.city?'، '+x.city:''),
+    'السعر: '+money(x.price)+' ريال'+(x.purpose==='إيجار'?' سنويًا':''),
+    '','أرغب في معاينته.','','#طلب_من_الموقع'].join('\n');
+  document.getElementById('detp').innerHTML=
+    '<button class="det-x" onclick="closeDet()" aria-label="إغلاق">✕</button>'+
+    '<div class="eyebrow">'+(en?'Reference':'المرجع')+' '+x.ref+'</div>'+
+    '<h2 style="max-width:none">'+tr(x.type)+' '+tr(x.purpose)+'</h2>'+
+    '<div class="card-s">'+x.hood+(x.city?'، '+x.city:'')+'</div>'+
+    (x.photo?'<div class="card-i" style="border-radius:14px;margin-top:14px;background-image:url('+x.photo+')"></div>':'')+
+    '<div class="card-p" style="font-size:27px">'+money(x.price)+
+      '<small>'+(en?'SAR':'ريال')+(x.purpose==='إيجار'?(en?' / year':' سنويًا'):'')+'</small></div>'+
+    '<div class="card-m" style="font-size:14px">'+
+      (x.beds?'<span>'+x.beds+(en?' bedrooms':' غرف')+'</span>':'')+
+      (x.baths?'<span>'+x.baths+(en?' baths':' دورات مياه')+'</span>':'')+
+      (x.area?'<span>'+money(x.area)+' م²</span>':'')+'</div>'+
+    '<div class="card-l" style="font-size:12.5px">'+
+      (en?'Advertising licence':'رقم الترخيص الإعلاني')+' '+x.ad+
+      (x.ad_exp?' · '+(en?'valid to':'ساري حتى')+' '+x.ad_exp:'')+'<br>'+
+      (en?'FAL licence':'رخصة فال')+' '+(STOCK.office.fal||'—')+'</div>'+
+    '<a class="cta-wa" style="margin-top:18px" target="_blank" rel="noopener" href="https://wa.me/966539230875?text='+
+      encodeURIComponent(msg)+'">'+
+      '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5s-.7-1.5-.9-2.1c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.4 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2"/></svg>'+
+      '<span class="t">'+(en?'Request a viewing':'اطلب معاينته')+'</span></a>'+
+    '<p class="priv" style="text-align:start">'+(en
+      ?'The reference above lets us find this property instantly. Keep it for any follow-up.'
+      :'المرجع أعلاه يجعلنا نجد العقار فورًا. احتفظوا به لأي متابعة.')+'</p>';
+  document.getElementById('det').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+function closeDet(){
+  document.getElementById('det').classList.remove('on');
+  document.body.style.overflow='';
+}
+document.addEventListener('click',function(e){
+  var f=e.target.closest&&e.target.closest('.fchip');
+  if(f){FIL[f.getAttribute('data-k')]=f.getAttribute('data-v');drawFilters();drawCards();return;}
+  var c=e.target.closest&&e.target.closest('.card');
+  if(c){openDet(+c.getAttribute('data-i'));}
+});
+loadStock();
+
+/* ── توثيق العقود ────────────────────────────────────────────
+   إجراء نظامي لا بحث: المتطلبات تُعرض قبل البدء، فمن يبدأ ثم
+   يكتشف نقص ورقة يتوقف ولا يعود. */
+(function(){
+  var CT=null;
+  var cards=document.querySelectorAll('.ct');
+  if(!cards.length)return;
+  var needs=document.getElementById('needs');
+  cards.forEach(function(b){
+    b.addEventListener('click',function(){
+      cards.forEach(function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      CT=b.getAttribute('data-ct');
+      needs.classList.add('on');
+    });
+  });
+  var btn=document.getElementById('ejBtn');
+  if(btn)btn.addEventListener('click',function(){
+    if(!CT)return;
+    var nm=(document.getElementById('ejn')||{}).value||'';
+    var L=['طلب توثيق عقد إيجار',''];
+    if(nm.trim())L.push('الاسم: '+nm.trim());
+    L.push('نوع العقد: '+CT);
+    L.push('');
+    L.push('البيانات المطلوبة جاهزة لديّ.');
+    L.push('');
+    L.push('#توثيق_عقد');
+    var url='https://wa.me/966539230875?text='+encodeURIComponent(L.join('\n'));
     var a=document.createElement('a');
     a.href=url; a.target='_blank'; a.rel='noopener';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
@@ -974,6 +1355,7 @@ html[dir=ltr] select.fld{background-position:calc(100% - 23px) calc(50% + 2px),c
       : 'مؤسسة بناء الشرق المميز للخدمات العقارية — الجبيل';
     document.querySelectorAll('.pair .arrow').forEach(function(a){ a.textContent = en ? '→' : '←'; });
     if(window.renumberForm)window.renumberForm();
+    if(STOCK){drawFilters();drawCards();}
     try{ localStorage.setItem('bsm:lang', lang); }catch(e){}
   }
 
